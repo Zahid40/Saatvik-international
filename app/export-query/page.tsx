@@ -1,3 +1,4 @@
+import { exportSeo } from '@/content/seo';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { APP_CONFIG } from '@/config/APP_CONFIG';
@@ -6,8 +7,10 @@ import { PageHero } from '../page-hero';
 import { Icon } from '../visuals';
 
 export const metadata: Metadata = {
-  title: APP_CONFIG.pageTitle('Export Query'),
-  description: 'Send an export sourcing enquiry for makhana, puffs or freeze-dried fruits from India.',
+  title: exportSeo.title,
+  description: exportSeo.description,
+  keywords: exportSeo.keywords,
+  alternates: { canonical: '/export-query' },
 };
 
 export default function ExportQueryPage() {
@@ -17,7 +20,11 @@ export default function ExportQueryPage() {
         <nav className="breadcrumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span aria-hidden="true">/</span><span aria-current="page">Export Query</span></nav>
         <PageHero id="export-query-title" tone="blue" kicker="International sourcing enquiries"
           rows={[[{ text: 'Export', tone: 'lime' }], [{ text: 'Query', tone: 'red' }]]}
-          intro={<p>Share the products, quantities, destination market and documentation your procurement process requires. We will review the details and confirm the next steps.</p>}
+          intro={<>
+            {/* Client copy 2026-11-30, verbatim. */}
+            <p>We welcome international sourcing enquiries from importers, distributors, wholesalers and food businesses worldwide. Saatvik International offers a diverse range of quality food products, including makhana, flavoured snacks, millet-based puffs and freeze-dried fruits and other healthy snacks range with flexible bulk supply and private-label solutions. Our focus is on reliable sourcing, consistent quality and building long-term global business partnerships to meet your specific market requirements.</p>
+            <p><strong>Looking to source quality products? Get in touch with us today to discuss your requirements!</strong></p>
+          </>}
           actions={<a className="button primary" href="#enquiry">Start your export query <Icon name="arrow" /></a>}
           facts={[{ icon: 'ship', label: 'Export enquiries' }, { icon: 'certificate', label: 'IEC & APEDA registered' }, { icon: 'package-check', label: 'Nitrogen-flushed packing' }]} />
       </div>

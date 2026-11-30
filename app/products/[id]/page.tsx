@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { APP_CONFIG } from '@/config/APP_CONFIG';
+import { productSeo } from '@/content/seo';
 import { categoryOf, products } from '@/content/catalogue';
 import { gradeSizeLabel, makhanaGradeNote } from '@/content/makhana-grades';
 import { freezeDryingIntro, freezeDryingSteps, packingPromises, productDetail, themeFor, type ProductTheme } from '@/content/product-details';
@@ -28,9 +29,11 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const product = products.find(item => item.id === id);
   if (!product) return {};
   const detail = productDetail(product);
+  const seo = productSeo[product.id];
   return {
-    title: APP_CONFIG.pageTitle(product.name),
-    description: `${detail.description[0]} Bulk, private-label and export enquiries from ${APP_CONFIG.name}.`,
+    title: seo?.title ?? APP_CONFIG.pageTitle(product.name),
+    description: seo?.description ?? `${detail.description[0]} Bulk, private-label and export enquiries from ${APP_CONFIG.name}.`,
+    keywords: seo?.keywords,
     alternates: { canonical: `/products/${product.id}` },
   };
 }

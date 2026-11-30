@@ -5,10 +5,13 @@ import { ShopProvider } from './shop';
 import { SiteHeader } from './site-header';
 import { Footer } from './footer';
 import { APP_CONFIG } from '@/config/APP_CONFIG';
+import { homeSeo } from '@/content/seo';
 export const metadata: Metadata = {
   metadataBase: new URL(APP_CONFIG.siteUrl),
-  title: APP_CONFIG.pageTitle(),
-  description: APP_CONFIG.description,
+  title: homeSeo.title,
+  description: homeSeo.description,
+  keywords: homeSeo.keywords,
+  openGraph: { siteName: APP_CONFIG.name, locale: 'en_IN', type: 'website' },
   // Leaf mark from the real logo on a cream tile, visible on dark and light tabs (client 2026-11-20).
   icons: {
     icon: [

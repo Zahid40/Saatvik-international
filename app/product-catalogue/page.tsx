@@ -8,7 +8,8 @@ import { categories, categoryOf, products } from '@/content/catalogue';
 import { certifications } from '@/content/certifications';
 import { founder } from '@/content/company-media';
 import { gradeSizeLabel, makhanaGradeNote } from '@/content/makhana-grades';
-import { freezeDryingIntro, freezeDryingSteps, productDetail, themeFor } from '@/content/product-details';
+import { productDetail, themeFor } from '@/content/product-details';
+import { aboutUsParagraphs, processFor } from '@/content/processes';
 import { corporateSegments, packagingFormats, packagingPromises, privateLabel } from '@/content/services';
 import { PageHero } from '../page-hero';
 import { StickerHeading } from '../sticker-heading';
@@ -72,6 +73,10 @@ function imageCopies() {
   return { use, manifest: () => JSON.stringify([...list.values()]) };
 }
 
+/** Emoji badges on the services sheet (client 2026-11-30: "like the flavour icons"). */
+const offerEmoji: Record<string, string> = { 'Product sourcing': '🌾', 'Flavour & seasoning': '🌶️', 'Customised packaging': '📦', 'Logistic support': '🚚' };
+const segmentEmoji: Record<string, string> = { 'pantry-vending': '☕', horeca: '🏨', gifting: '🎁', 'custom-bulk': '🏬' };
+
 /** Plain card colour behind product bowls (client 2026-11-25), same as the website product cards (--surface). */
 const PLAIN_TILE = '#fdf6ea';
 
@@ -130,7 +135,9 @@ export default function ProductCataloguePage() {
       <div className="pc-doc">
         {/* 1. Cover */}
         <section id="pc-cover" className="pc-page pc-cover" aria-label="Page 1: Cover">
-          <img className="pc-cover-logo" src={images.use(APP_CONFIG.logo.src, 560)} width={APP_CONFIG.logo.width} height={APP_CONFIG.logo.height} alt={APP_CONFIG.name} />
+          <div className="pc-cover-brand">
+            <img className="pc-cover-logo" src={images.use(APP_CONFIG.logo.src, 900)} width={APP_CONFIG.logo.width} height={APP_CONFIG.logo.height} alt={APP_CONFIG.name} />
+          </div>
           <StickerHeading as="h2" id="pc-title" size="lg" align="start" rays={false} onDark kicker={APP_CONFIG.tagline}
             rows={[[{ text: 'Product', tone: 'lime' }], [{ text: 'Catalogue', tone: 'pink' }]]} />
           <p className="pc-cover-lead">Makhana, millet-based puffs and freeze-dried fruits for wholesale, private-label, corporate and export buyers.</p>
@@ -160,8 +167,7 @@ export default function ProductCataloguePage() {
           <div className="pc-about-grid">
             <div>
               <h2 className="pc-h2">About {APP_CONFIG.name}</h2>
-              <p className="pc-lead">{APP_CONFIG.description}</p>
-              <p>Over 4 years in the healthy snacking industry. Services: {APP_CONFIG.services.join(', ')}. Every pack is food grade and nitrogen flushed.</p>
+              {aboutUsParagraphs.map((paragraph, i) => <p key={i} className={i === 0 ? 'pc-lead' : 'pc-about-text'}>{paragraph}</p>)}
               <ul className="pc-chips">
                 <li className="is-hero"><Icon name="leaf" /> No palm oil</li>
                 <li><Icon name="check" /> Nitrogen flushed</li>
@@ -214,8 +220,8 @@ export default function ProductCataloguePage() {
           const detail = productDetail(product);
           const theme = themeFor(product.id);
           const style = { '--pc-bg': theme.bg, '--pc-tile': theme.tile, '--pc-title': theme.title, '--pc-on-tile': theme.onTile } as CSSProperties;
-          // Client photos exist for freeze-dried fruits and the puffs range; makhana only has a lifestyle image.
-          const photo = product.category !== 'makhana' ? detail.photo : undefined;
+          // Client 2026-11-30: one photo per product.
+          const process = processFor(product.id, product.category);
           return (
             <Sheet key={product.id} id={`pc-${product.id}`} page={FIRST_PRODUCT_PAGE + index} label={category.name} className={`pc-product is-${product.category}`} style={style}>
               <div className="pc-product-top">
@@ -223,11 +229,6 @@ export default function ProductCataloguePage() {
                   <figure className="pc-product-tile">
                     {product.image && <img src={images.use(product.image.src, 640, PLAIN_TILE)} width={product.image.width} height={product.image.height} alt={product.image.alt} />}
                   </figure>
-                  {photo && (
-                    <figure className="pc-product-photo">
-                      <img src={images.use(photo.src, 640, '#ffffff')} width={photo.width} height={photo.height} alt={photo.alt} />
-                    </figure>
-                  )}
                 </div>
                 <div className="pc-product-intro">
                   <p className="pc-product-cat">{category.name}</p>
@@ -271,12 +272,11 @@ export default function ProductCataloguePage() {
                 </div>
               )}
 
-              {detail.freezeDried && (
+              {process && (
                 <div className="pc-block">
-                  <h3 className="pc-h3">How freeze-drying works</h3>
-                  <p>{freezeDryingIntro}</p>
+                  <h3 className="pc-h3">{process.title}</h3>
                   <ol className="pc-process">
-                    {freezeDryingSteps.map((step, stepIndex) => <li key={step.title}><span>{stepIndex + 1}</span><strong>{step.title}</strong> {step.text}</li>)}
+                    {process.steps.map((step, stepIndex) => <li key={step.title}><span>{stepIndex + 1}</span><strong>{step.title}:</strong> {step.text}</li>)}
                   </ol>
                 </div>
               )}
@@ -323,7 +323,7 @@ export default function ProductCataloguePage() {
           <h2 className="pc-h2">Private labelling</h2>
           <p className="pc-lead">{privateLabel.intro}</p>
           <ul className="pc-offers">
-            {privateLabel.offers.map(offer => <li key={offer.title}><strong>{offer.title}</strong><p>{offer.text}</p></li>)}
+            {privateLabel.offers.map(offer => <li key={offer.title} className="has-emoji"><span className="pc-emoji" aria-hidden="true">{offerEmoji[offer.title] ?? '✅'}</span><strong>{offer.title}</strong><p>{offer.text}</p></li>)}
           </ul>
           <ol className="pc-steps is-row">
             {privateLabel.steps.map(step => <li key={step.title}><strong>{step.title}</strong> {step.text}</li>)}
@@ -331,33 +331,13 @@ export default function ProductCataloguePage() {
           <h2 className="pc-h2">Corporate & bulk supply</h2>
           <ul className="pc-segments">
             {corporateSegments.map(segment => (
-              <li key={segment.id}><strong><Icon name={segment.icon} /> {segment.title}</strong><p>{segment.text}</p></li>
+              <li key={segment.id} className="has-emoji"><span className="pc-emoji" aria-hidden="true">{segmentEmoji[segment.id] ?? '✅'}</span><strong>{segment.title}</strong><p>{segment.text}</p></li>
             ))}
           </ul>
         </Sheet>
 
         {/* Registrations and contact */}
         <Sheet id="pc-contact" page={CONTACT_PAGE} label="Contact" className="pc-contact">
-          <h2 className="pc-h2">Registrations</h2>
-          <ul className="pc-certs">
-            {certifications.map(cert => (
-              <li key={cert.id}><img src={cert.logo} alt={cert.logoAlt} /><strong>{cert.shortName}</strong><span>{cert.name}</span></li>
-            ))}
-          </ul>
-          <p className="pc-small">GSTIN {APP_CONFIG.gstin}. Certificate copies are shared on request.</p>
-
-          <div className="pc-block">
-            <h2 className="pc-h3">What to include in your enquiry</h2>
-            <ul className="pc-ticks is-grid">
-              <li><Icon name="check" /> Products, with grades or flavours</li>
-              <li><Icon name="check" /> Estimated quantity per product</li>
-              <li><Icon name="check" /> Preferred pack format</li>
-              <li><Icon name="check" /> Bulk, private label, corporate or export</li>
-              <li><Icon name="check" /> Delivery city or destination country</li>
-              <li><Icon name="check" /> Your company name and contact</li>
-            </ul>
-          </div>
-
           <div className="pc-contact-card">
             <StickerHeading as="h2" size="md" align="start" rays={false} onDark kicker="Send us your product list for a quotation"
               rows={[[{ text: "Let's", tone: 'yellow' }, { text: 'talk', tone: 'lime' }]]} />
@@ -366,9 +346,17 @@ export default function ProductCataloguePage() {
               <dt>Phone & WhatsApp</dt><dd><a href={APP_CONFIG.telHref}>{APP_CONFIG.phone.display}</a></dd>
               <dt>Email</dt><dd><a href={APP_CONFIG.mailtoHref('Catalogue enquiry')}>{APP_CONFIG.email}</a></dd>
               {publicSite && <><dt>Website</dt><dd><a href={APP_CONFIG.siteUrl}>{APP_CONFIG.siteUrl.replace(/^https?:\/\//, '')}</a></dd></>}
-              <dt>Office</dt><dd>{APP_CONFIG.addressOneLine}, {APP_CONFIG.address.region}, {APP_CONFIG.address.country}</dd>
+              <dt>Corporate office</dt><dd>{APP_CONFIG.addressOneLine}, {APP_CONFIG.address.region}, {APP_CONFIG.address.country}</dd>
             </dl>
           </div>
+          <h2 className="pc-h2">Registrations</h2>
+          <ul className="pc-certs">
+            {certifications.map(cert => (
+              <li key={cert.id}><img src={cert.logo} alt={cert.logoAlt} /><strong>{cert.shortName}</strong><span>{cert.name}</span></li>
+            ))}
+          </ul>
+          <p className="pc-small">GSTIN {APP_CONFIG.gstin}. Certificate copies are shared on request.</p>
+
           <p className="pc-small pc-disclaimer">Product visuals are illustrative and may differ from supplied stock. Grades, flavours, pack formats, pack sizes, minimum quantities and prices are confirmed in each quotation. Edition {EDITION}.</p>
         </Sheet>
       </div>

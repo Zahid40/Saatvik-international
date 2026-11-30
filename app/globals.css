@@ -5323,3 +5323,22 @@ html{scroll-padding-top:calc(var(--header-h) + 12px)}
 .sticker-word.tone-purple{background:#4b1650;color:#ffb347}
 .sticker-word.tone-red{background:#e8441f;color:#fff6e8}
 .sticker-word.tone-pink{background:#b0186a;color:#ffd9ec}
+
+/* Catalogue cover letterhead (client 2026-11-30: logo too small, odd position). */
+.pc-cover-brand{display:flex;justify-content:center;align-items:center;margin:-44px -48px 0;padding:30px 48px 28px;background:var(--surface);border-bottom:3px solid var(--ink);border-radius:inherit;border-bottom-left-radius:0;border-bottom-right-radius:0}
+.pc-cover-logo{align-self:center;width:min(440px,80%);padding:0;border:0;border-radius:0;background:none}
+.pc-cover .sticker-heading-wrap.is-lg{margin-top:48px}
+@media(max-width:640px){.pc-cover-brand{margin:-26px -20px 0;padding:20px}.pc-cover-logo{width:min(300px,85%)}.pc-cover .sticker-heading-wrap.is-lg{margin-top:28px}}
+
+/* Catalogue 2026-11-30: emoji badges on services cards, longer About text, Let's talk first on the contact sheet. */
+.pc-offers li.has-emoji,.pc-segments li.has-emoji{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:12px;align-items:start}
+.pc-emoji{grid-row:span 2;display:grid;place-items:center;width:44px;height:44px;border:2px solid var(--ink);border-radius:50%;background:#fdf6ea;font-size:22px;line-height:1}
+.pc-offers li.has-emoji:nth-child(4n+1) .pc-emoji,.pc-segments li.has-emoji:nth-child(4n+1) .pc-emoji{background:#ffd23f}
+.pc-offers li.has-emoji:nth-child(4n+2) .pc-emoji,.pc-segments li.has-emoji:nth-child(4n+2) .pc-emoji{background:#ffaaf1}
+.pc-offers li.has-emoji:nth-child(4n+3) .pc-emoji,.pc-segments li.has-emoji:nth-child(4n+3) .pc-emoji{background:#d2e796}
+.pc-offers li.has-emoji:nth-child(4n+4) .pc-emoji,.pc-segments li.has-emoji:nth-child(4n+4) .pc-emoji{background:#b8defa}
+.pc-about .pc-about-text{margin:0 0 8px;font-size:12.5px;line-height:1.5}
+.pc-about .pc-lead{margin-bottom:10px}
+.pc-contact .pc-contact-card{margin-top:0;margin-bottom:26px}
+.pc-process li strong{display:inline}
+.pc-process span{display:grid}

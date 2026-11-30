@@ -1,3 +1,4 @@
+import { catalogSeo } from '@/content/seo';
 import Link from 'next/link';
 import { Lineup } from '../lineup';
 import { MakhanaGrades } from '../makhana-grades';
@@ -7,8 +8,9 @@ import { StickerHeading } from '../sticker-heading';
 import { APP_CONFIG } from '@/config/APP_CONFIG';
 
 export const metadata = {
-  title: APP_CONFIG.pageTitle('All Products'),
-  description: 'Makhana, roasted puffs and freeze-dried fruits from Saatvik International. Wholesale, private label and export enquiries.',
+  title: catalogSeo.title,
+  description: catalogSeo.description,
+  keywords: catalogSeo.keywords,
 };
 
 export default function Page() {

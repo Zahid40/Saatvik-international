@@ -7,6 +7,7 @@ import { Icon } from '../visuals';
 import { StickerHeading } from '../sticker-heading';
 import { CompactAboutArt } from '../compact-about-art';
 import { StoryVideos } from './story-videos';
+import { aboutUsParagraphs } from '@/content/processes';
 import { founder, manufacturingVideos, showDraftSlots } from '@/content/company-media';
 
 // About Us / Our Story. Copy supplied verbatim by the client on 2026-11-16 (.agent/client/2026-11-16-our-story.md).
@@ -39,13 +40,31 @@ export default function OurStoryPage() {
             rows={[[{ text: 'About', tone: 'pink' }], [{ text: 'Us', tone: 'purple' }]]} />
           <p className="about-lead">Built on Trust. Driven by Quality.</p>
           <div className="about-body">
-            <p><strong>{APP_CONFIG.name}</strong> was founded with a vision to connect quality food products with markets across the globe. With over 4 years of experience in the healthy snacking industry, we bring together a growing portfolio of makhana, roasted snacks, millet-based puffs and freeze-dried fruits.</p>
-            <p>We focus on reliable sourcing, consistent quality and strong business partnerships, offering flexible solutions to meet diverse domestic and international requirements.</p>
+            {/* Client copy 2026-11-30, verbatim (content/processes.ts). */}
+            {aboutUsParagraphs.map((paragraph, i) => <p key={i}>{paragraph}</p>)}
           </div>
           <Link className="button yellow content-hero-cta" href="/catalog">Explore our products <Icon name="arrow" /></Link>
         </div>
         <CompactAboutArt className="story-about-art" />
       </section>
+
+      {/* Client 2026-11-30: manufacturing videos directly below About Us. */}
+      {(manufacturingVideos.length > 0 || showDraftSlots) && (
+        <section className="story-videos" aria-labelledby="story-videos-title">
+          <header className="content-section-heading">
+            <p className="eyebrow">FROM SOURCE TO PACK</p>
+            <h2 id="story-videos-title">How our snacks are made.</h2>
+          </header>
+          {manufacturingVideos.length > 0 ? <StoryVideos videos={manufacturingVideos} /> : (
+            <div className="story-video-grid">
+              {['Makhana processing', 'Puff making', 'Packing line'].map(title => (
+                <figure key={title} className="story-video is-draft-slot">
+                  <div className="story-video-placeholder"><Icon name="play-circle" /><span>Video awaiting client</span></div>
+                  <figcaption>{title}</figcaption>
+                </figure>
+              ))}
+            </div>
+          )}
 
       {founder && (
         <section className="founder-card is-portrait" aria-labelledby="founder-title">
@@ -89,22 +108,6 @@ export default function OurStoryPage() {
         </div>
       </section>
 
-      {(manufacturingVideos.length > 0 || showDraftSlots) && (
-        <section className="story-videos" aria-labelledby="story-videos-title">
-          <header className="content-section-heading">
-            <p className="eyebrow">FROM SOURCE TO PACK</p>
-            <h2 id="story-videos-title">How our snacks are made.</h2>
-          </header>
-          {manufacturingVideos.length > 0 ? <StoryVideos videos={manufacturingVideos} /> : (
-            <div className="story-video-grid">
-              {['Makhana processing', 'Puff making', 'Packing line'].map(title => (
-                <figure key={title} className="story-video is-draft-slot">
-                  <div className="story-video-placeholder"><Icon name="play-circle" /><span>Video awaiting client</span></div>
-                  <figcaption>{title}</figcaption>
-                </figure>
-              ))}
-            </div>
-          )}
         </section>
       )}
     </main>

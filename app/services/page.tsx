@@ -1,3 +1,4 @@
+import { servicesSeo } from '@/content/seo';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { APP_CONFIG } from '@/config/APP_CONFIG';
@@ -9,8 +10,9 @@ import { StickerHeading } from '../sticker-heading';
 import { PackShowcase } from './pack-showcase';
 
 export const metadata: Metadata = {
-  title: APP_CONFIG.pageTitle('B2B Snack Services'),
-  description: 'Private labelling with your brand on the pack, corporate pantry and HORECA supply, bulk orders and nitrogen-flushed packing options from Saatvik International.',
+  title: servicesSeo.title,
+  description: servicesSeo.description,
+  keywords: servicesSeo.keywords,
 };
 
 // Services (client 2026-11-20): richer private label with a 360° "Your Brand Name" pack mock-up,
