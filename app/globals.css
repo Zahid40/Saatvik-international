@@ -5305,7 +5305,7 @@ html{scroll-padding-top:calc(var(--header-h) + 12px)}
 .pc-flavours li.has-icon{grid-template-columns:36px minmax(0,1fr);align-items:center}
 .pc-flavour-icon{grid-row:span 2;width:36px;height:36px;object-fit:contain}
 .pdp-select-icon{flex:none;width:34px;height:34px;margin:-6px 0;object-fit:contain}
-.pl-range-photo img{object-position:50% 30%}
+.pl-range-photo img{object-position:50% 50%}
 
 
 /* Sticker headings in the food palette of the category cards (client 2026-11-27):

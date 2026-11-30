@@ -24,9 +24,10 @@ export const privateLabel = {
   ],
   forWho: ['Food brands & startups', 'Private-label brand owners', 'Supermarkets & retail chains', 'Grocery & FMCG businesses', 'Exporters & importers'],
   image: {
-    src: '/assets/services/private-label-pouches.jpg',
-    alt: 'Stand-up pouches of makhana, puffs and freeze-dried fruit on colourful blocks',
-    label: 'Private-label pack range',
+    // Client 2026-11-30: the four Snack Munch jars clubbed into one "pack of four" photo.
+    src: '/assets/services/private-label-jars-pack-of-four.jpg',
+    alt: 'Four private-label roasted makhana jars: peri peri, cheese, masala and cream & onion',
+    label: 'Private-label jar range',
   } satisfies SlotImage,
 };
 
