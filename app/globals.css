@@ -5410,3 +5410,4 @@ html{scroll-padding-top:calc(var(--header-h) + 12px)}
 .pc-cover-brand{border:3px solid var(--ink);border-top:0}
 .pc-cover-services li{border-color:var(--ink);color:var(--ink)}
 .pc-cover-foot{border-top-color:#1e326640}
+.story-hero-header{grid-column:1 / -1;margin-bottom:0}

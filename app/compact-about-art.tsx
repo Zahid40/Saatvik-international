@@ -7,7 +7,7 @@ export function CompactAboutArt({ className = '' }: CompactAboutArtProps) {
     <div className={`compact-about-art ${className}`.trim()} aria-hidden="true">
       <span className="compact-about-photo">
         <img
-          src="/assets/about/about-us-friends-snacking.webp"
+          src="/assets/about/about-us-kid-eating-puffs.webp"
           width={1200}
           height={1200}
           alt=""

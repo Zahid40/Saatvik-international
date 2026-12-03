@@ -28,7 +28,16 @@ export default function ExportQueryPage() {
             <p><strong>Looking to source quality products? Get in touch with us today to discuss your requirements!</strong></p>
           </>}
           actions={<a className="button primary" href="#enquiry">Start your export query <Icon name="arrow" /></a>}
-          facts={[{ icon: 'ship', label: 'Export enquiries' }, { icon: 'certificate', label: 'IEC & APEDA registered' }, { icon: 'package-check', label: 'Nitrogen-flushed packing' }]} />
+          // Client 2026-12-03: IEC/APEDA and nitrogen-flushed chips replaced by the home page export points.
+          facts={[
+            { icon: 'ship', label: 'Export enquiries' },
+            { icon: 'globe', label: 'International export capabilities' },
+            { icon: 'truck', label: 'Logistics support' },
+            { icon: 'layers', label: 'Vast Product Portfolio' },
+            { icon: 'quality-check', label: 'Quality Assurance' },
+            { icon: 'receipt', label: 'Clear Documents' },
+            { icon: 'package', label: 'Flexible Export Packing Solutions' },
+          ]} />
       </div>
       <HomeTradeEnquiry />
     </main>

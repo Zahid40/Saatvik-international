@@ -36,10 +36,12 @@ export default function OurStoryPage() {
       </nav>
 
       <section className="content-hero story-hero" aria-labelledby="story-page-title">
+        {/* Client 2026-12-03: heading centred above the section, like the home About Us. */}
+        <header className="section-header story-hero-header">
+          <StickerHeading as="h1" id="story-page-title" kicker="Our story"
+            rows={[[{ text: 'About', tone: 'pink' }, { text: 'Us', tone: 'purple' }]]} />
+        </header>
         <div className="about-copy">
-          <StickerHeading as="h1" id="story-page-title" size="md" align="start" rays={false}
-            kicker="Our story"
-            rows={[[{ text: 'About', tone: 'pink' }], [{ text: 'Us', tone: 'purple' }]]} />
           <p className="about-lead">Built on Trust. Driven by Quality.</p>
           <div className="about-body">
             {/* Client copy 2026-11-30, verbatim (content/processes.ts). */}

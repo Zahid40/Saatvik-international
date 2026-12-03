@@ -24,9 +24,9 @@ export const privateLabel = {
   ],
   forWho: ['Food brands & startups', 'Private-label brand owners', 'Supermarkets & retail chains', 'Grocery & FMCG businesses', 'Exporters & importers'],
   image: {
-    // Client 2026-11-30: the four Snack Munch jars clubbed into one "pack of four" photo.
-    src: '/assets/services/private-label-jars-pack-of-four.jpg',
-    alt: 'Four private-label roasted makhana jars: peri peri, cheese, masala and cream & onion',
+    // Client 2026-12-03: new photo of the four Snack Munch makhana jars.
+    src: '/assets/services/private-label-makhana-jars.jpg',
+    alt: 'Four private-label roasted makhana jars: masala, cheese, peri peri and cream & onion',
     label: 'Private-label jar range',
   } satisfies SlotImage,
 };
@@ -85,6 +85,8 @@ export interface Segment {
   title: string;
   text: string;
   points: string[];
+  /** Frame shape on the Corporate page; defaults to 4 / 3. */
+  ratio?: string;
   image: SlotImage;
 }
 
@@ -106,7 +108,8 @@ export const corporateSegments: Segment[] = [
     id: 'gifting', icon: 'gift', title: 'Corporate gifting',
     text: 'Healthy snack hampers and gift packs for Diwali, new year, and employee or client gifting, put together for your quantity and occasion.',
     points: ['Curated mixes across categories', 'Gift-pack options for your brand', 'Bulk quantities for teams and clients'],
-    image: { src: '/assets/services/corporate-gifting.jpg', alt: 'Snack gift hamper', label: 'Corporate gift hamper' },
+    ratio: '1 / 1', // Client 2026-12-03: show the whole gift box, uncropped.
+    image: { src: '/assets/services/corporate-gifting-gift-box.jpg', alt: 'Gift box with a makhana jar, puffs, freeze-dried strawberries and mango', label: 'Corporate gift hamper' },
   },
   {
     id: 'custom-bulk', icon: 'store', title: 'Distributors, retail & bulk orders',

@@ -42,7 +42,7 @@ export default function CorporatePage() {
         <section className="feature-rows" aria-label="What we supply">
           {corporateSegments.map((segment, index) => (
             <article key={segment.id} id={segment.id} className={`feature-row${index % 2 ? ' is-flipped' : ''}`}>
-              <ImageSlot image={segment.image} ratio="4 / 3" />
+              <ImageSlot image={segment.image} ratio={segment.ratio ?? '4 / 3'} />
               <div className="feature-row-copy">
                 <p className="eyebrow">{String(index + 1).padStart(2, '0')}</p>
                 <h2><Icon name={segment.icon} /> {segment.title}</h2>
