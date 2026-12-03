@@ -5,6 +5,7 @@ import { SOCIAL_CONFIG } from '@/config/SOCIAL_CONFIG';
 import { Icon } from '../visuals';
 import { PageHero } from '../page-hero';
 import { ContactForm } from './contact-form';
+import { FloatingSnackDecor } from '../floating-snack-decor';
 
 export const metadata: Metadata = {
   title: APP_CONFIG.pageTitle('Contact Us'),
@@ -14,6 +15,7 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <main id="main" className="content-page contact-page shell">
+      <FloatingSnackDecor />
       <nav className="breadcrumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span aria-hidden="true">/</span><span aria-current="page">Contact Us</span></nav>
       <PageHero id="contact-title" tone="lime" kicker="Talk to our sourcing desk"
         rows={[[{ text: 'Contact', tone: 'lime' }], [{ text: 'Us', tone: 'red' }]]}

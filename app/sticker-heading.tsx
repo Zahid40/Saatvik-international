@@ -3,7 +3,7 @@ import type { CSSProperties } from 'react';
 // Section heading style from the Paper design (2026-11-12): each word sits on a tilted,
 // rounded colour block, with an optional uppercase kicker line and hand-drawn rays.
 
-export type StickerTone = 'lime' | 'purple' | 'red' | 'pink' | 'yellow';
+export type StickerTone = 'lime' | 'purple' | 'red' | 'pink' | 'yellow' | 'orange';
 
 export interface StickerWord {
   text: string;

@@ -5,6 +5,7 @@ import { testimonials } from '@/content/testimonials';
 import { PageHero } from '../page-hero';
 import { Icon } from '../visuals';
 import { TestimonialSlider } from '../testimonial-slider';
+import { FloatingSnackDecor } from '../floating-snack-decor';
 
 export const metadata: Metadata = {
   title: APP_CONFIG.pageTitle('Testimonials'),
@@ -14,6 +15,7 @@ export const metadata: Metadata = {
 export default function TestimonialsPage() {
   return (
     <main id="main" className="content-page testimonials-page shell">
+      <FloatingSnackDecor />
       <nav className="breadcrumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span aria-hidden="true">/</span><span aria-current="page">Testimonials</span></nav>
       <PageHero id="testimonials-title" tone="orange" kicker="From the businesses we supply"
         rows={[[{ text: 'Buyer', tone: 'lime' }], [{ text: 'Stories', tone: 'red' }]]}

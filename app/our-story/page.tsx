@@ -9,6 +9,7 @@ import { CompactAboutArt } from '../compact-about-art';
 import { StoryVideos } from './story-videos';
 import { aboutUsParagraphs } from '@/content/processes';
 import { founder, manufacturingVideos, showDraftSlots } from '@/content/company-media';
+import { FloatingSnackDecor } from '../floating-snack-decor';
 
 // About Us / Our Story. Copy supplied verbatim by the client on 2026-11-16 (.agent/client/2026-11-16-our-story.md).
 
@@ -29,6 +30,7 @@ export default function OurStoryPage() {
   const founderPhoto = founder?.photo && existsSync(join(process.cwd(), 'public', founder.photo.src)) ? founder.photo : undefined;
   return (
     <main id="main" className="content-page story-page shell">
+      <FloatingSnackDecor />
       <nav className="breadcrumbs" aria-label="Breadcrumb">
         <Link href="/">Home</Link><span aria-hidden="true">/</span><span aria-current="page">About Us</span>
       </nav>
@@ -65,6 +67,8 @@ export default function OurStoryPage() {
               ))}
             </div>
           )}
+        </section>
+      )}
 
       {founder && (
         <section className="founder-card is-portrait" aria-labelledby="founder-title">
@@ -81,7 +85,13 @@ export default function OurStoryPage() {
               <li><strong>4+ years</strong><span>in the healthy snacking industry</span></li>
               <li><strong>3 categories</strong><span>makhana, puffs and freeze-dried fruits</span></li>
             </ul>
-            {founder.message && <p className="founder-message">“{founder.message}”</p>}
+            {(founder.quote || founder.message) && (
+              <figure className="founder-quote">
+                {founder.quote && <blockquote><p>“{founder.quote}”</p></blockquote>}
+                <figcaption>~ {founder.name}, {founder.role}</figcaption>
+                {founder.message && <p className="founder-message">{founder.message}</p>}
+              </figure>
+            )}
             <Link className="button primary" href="/contact">Talk to our team <Icon name="arrow" /></Link>
           </div>
         </section>
@@ -107,9 +117,6 @@ export default function OurStoryPage() {
           ))}
         </div>
       </section>
-
-        </section>
-      )}
     </main>
   );
 }

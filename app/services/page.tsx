@@ -2,12 +2,13 @@ import { servicesSeo } from '@/content/seo';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { APP_CONFIG } from '@/config/APP_CONFIG';
-import { corporateSegments, packagingFormats, packagingPromises, privateLabel } from '@/content/services';
+import { corporateSegments, packagingFormats, packagingPromiseIcons, packagingPromises, privateLabel } from '@/content/services';
 import { ImageSlot } from '../image-slot';
 import { PageHero } from '../page-hero';
 import { Icon, type IconName } from '../visuals';
 import { StickerHeading } from '../sticker-heading';
 import { PackShowcase } from './pack-showcase';
+import { FloatingSnackDecor } from '../floating-snack-decor';
 
 export const metadata: Metadata = {
   title: servicesSeo.title,
@@ -28,6 +29,7 @@ const jump: { href: string; icon: IconName; label: string }[] = [
 export default function ServicesPage() {
   return (
     <main id="main" className="content-page services-page">
+      <FloatingSnackDecor />
       <div className="shell">
         <nav className="breadcrumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span aria-hidden="true">/</span><span aria-current="page">Services</span></nav>
         <PageHero id="services-title" tone="pink" kicker="Flexible solutions for businesses"
@@ -123,7 +125,7 @@ export default function ServicesPage() {
             <p className="eyebrow">04 · PACKING OPTIONS</p>
             <h2 id="packing-heading">Packed the way you sell.</h2>
             <p>Five pack formats for retail, gifting, food service and bulk. Every pack is nitrogen flushed and food grade.</p>
-            <ul className="pack-promises">{packagingPromises.map(item => <li key={item}><Icon name="check" /> {item}</li>)}</ul>
+            <ul className="pack-promises">{packagingPromises.map((item, index) => <li key={item}><Icon name={packagingPromiseIcons[index] ?? 'check'} strokeWidth={2} /> {item}</li>)}</ul>
           </header>
           <div className="pack-grid">
             {packagingFormats.map(format => (

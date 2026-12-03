@@ -10,7 +10,7 @@ import { founder } from '@/content/company-media';
 import { gradeSizeLabel, makhanaGradeNote } from '@/content/makhana-grades';
 import { productDetail, themeFor } from '@/content/product-details';
 import { aboutUsParagraphs, processFor } from '@/content/processes';
-import { corporateSegments, packagingFormats, packagingPromises, privateLabel } from '@/content/services';
+import { corporateSegments, packagingFormats, packagingPromiseIcons, packagingPromises, privateLabel } from '@/content/services';
 import { PageHero } from '../page-hero';
 import { StickerHeading } from '../sticker-heading';
 import { Icon } from '../visuals';
@@ -78,6 +78,7 @@ const offerEmoji: Record<string, string> = { 'Product sourcing': '🌾', 'Flavou
 const segmentEmoji: Record<string, string> = { 'pantry-vending': '☕', horeca: '🏨', gifting: '🎁', 'custom-bulk': '🏬' };
 
 /** Plain card colour behind product bowls (client 2026-11-25), same as the website product cards (--surface). */
+const badgeIcons = ['plant', 'leaf', 'quality-check'] as const;
 const PLAIN_TILE = '#fdf6ea';
 
 const LOGO_SMALL = '/assets/catalogue/saatvik-logo-560.png';
@@ -102,7 +103,8 @@ function Sheet({ id, page, label, className, style, children }: { id: string; pa
 export default function ProductCataloguePage() {
   const pdf = pdfInfo();
   const images = imageCopies();
-  const coverTile: Record<string, string> = { makhana: '#ffaaf1', puffs: '#d2e796', 'freeze-dried-fruits': '#b8defa' };
+  // Same category colours as the website tiles and menu (client 2026-12-03).
+  const coverTile: Record<string, string> = { makhana: '#4f227c', puffs: '#d2e796', 'freeze-dried-fruits': '#d94508' };
   const productCount = products.length;
 
   return (
@@ -138,6 +140,8 @@ export default function ProductCataloguePage() {
           <div className="pc-cover-brand">
             <img className="pc-cover-logo" src={images.use(APP_CONFIG.logo.src, 900)} width={APP_CONFIG.logo.width} height={APP_CONFIG.logo.height} alt={APP_CONFIG.name} />
           </div>
+          {/* Client mock-up 2026-12-03: navy cover, logo tab top-left, a makhana on the heading. */}
+          <img className="pc-cover-makhana" src="/assets/decor/single-raw-makhana.webp" alt="" aria-hidden="true" />
           <StickerHeading as="h2" id="pc-title" size="lg" align="start" rays={false} onDark kicker={APP_CONFIG.tagline}
             rows={[[{ text: 'Product', tone: 'lime' }], [{ text: 'Catalogue', tone: 'pink' }]]} />
           <p className="pc-cover-lead">Makhana, millet-based puffs and freeze-dried fruits for wholesale, private-label, corporate and export buyers.</p>
@@ -168,10 +172,10 @@ export default function ProductCataloguePage() {
             <div>
               <h2 className="pc-h2">About {APP_CONFIG.name}</h2>
               {aboutUsParagraphs.map((paragraph, i) => <p key={i} className={i === 0 ? 'pc-lead' : 'pc-about-text'}>{paragraph}</p>)}
-              <ul className="pc-chips">
-                <li className="is-hero"><Icon name="leaf" /> No palm oil</li>
-                <li><Icon name="check" /> Nitrogen flushed</li>
-                <li><Icon name="check" /> Food-grade packing</li>
+              <ul className="pc-badges">
+                <li><Icon name="leaf" strokeWidth={2} /> No palm oil</li>
+                <li><Icon name="package-check" strokeWidth={2} /> Nitrogen flushed</li>
+                <li><Icon name="quality-check" strokeWidth={2} /> Food-grade packing</li>
               </ul>
             </div>
             <nav className="pc-contents" aria-label="Catalogue contents">
@@ -234,7 +238,8 @@ export default function ProductCataloguePage() {
                   <p className="pc-product-cat">{category.name}</p>
                   <h2 className="pc-product-name">{product.name}</h2>
                   <p className="pc-product-sub">{detail.subtitle} · Price on request</p>
-                  <ul className="pc-chips">{detail.badges.map(badge => <li key={badge}>{badge}</li>)}</ul>
+                  {/* Client 2026-12-03: same coloured, tilted badges as the website's "Why choose us". */}
+                  <ul className="pc-badges">{detail.badges.map((badge, badgeIndex) => <li key={badge}><Icon name={badgeIcons[badgeIndex]} strokeWidth={2} /> {badge}</li>)}</ul>
                   {detail.description.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
                 </div>
               </div>
@@ -305,11 +310,11 @@ export default function ProductCataloguePage() {
         <Sheet id="pc-packing" page={PACKING_PAGE} label="Packing options" className="pc-packing">
           <h2 className="pc-h2">Packing options</h2>
           <p className="pc-lead">Five pack formats for retail, gifting, food service and bulk. Every pack is nitrogen flushed and food grade.</p>
-          <ul className="pc-chips">{packagingPromises.map(promise => <li key={promise}><Icon name="check" /> {promise}</li>)}</ul>
+          <ul className="pc-badges">{packagingPromises.map((promise, index) => <li key={promise}><Icon name={packagingPromiseIcons[index] ?? 'check'} strokeWidth={2} /> {promise}</li>)}</ul>
           <ul className="pc-packs">
             {packagingFormats.map(format => (
               <li key={format.id}>
-                {existsSync(join(process.cwd(), 'public', format.image.src)) && <img src={format.image.src} alt={format.image.alt} />}
+                {existsSync(join(process.cwd(), 'public', format.image.src)) && <img src={images.use(format.image.src, 480, PLAIN_TILE)} alt={format.image.alt} />}
                 <strong><Icon name={format.icon} /> {format.name}</strong>
                 <p>{format.text}</p>
                 <p className="pc-small"><b>Best for:</b> {format.bestFor}{format.note && <> · {format.note}</>}</p>

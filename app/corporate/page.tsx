@@ -6,6 +6,7 @@ import { HomeTradeEnquiry } from '../home-trade-enquiry';
 import { ImageSlot } from '../image-slot';
 import { PageHero } from '../page-hero';
 import { Icon } from '../visuals';
+import { FloatingSnackDecor } from '../floating-snack-decor';
 
 export const metadata: Metadata = {
   title: APP_CONFIG.pageTitle('Corporate & Bulk Supply'),
@@ -25,6 +26,7 @@ const audiences = [
 export default function CorporatePage() {
   return (
     <main id="main" className="content-page corporate-supply-page">
+      <FloatingSnackDecor />
       <div className="shell">
         <nav className="breadcrumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span aria-hidden="true">/</span><span aria-current="page">Corporate &amp; Bulk Supply</span></nav>
         <PageHero id="corporate-title" tone="yellow" kicker="B2B sourcing enquiries"

@@ -4702,6 +4702,11 @@ h1,h2,h3{font-family:var(--display);font-weight:700}
 .founder-card h2{margin:8px 0 6px;font-size:clamp(30px,3.4vw,48px);line-height:1;text-transform:uppercase}
 .founder-role{margin:0;font-weight:700}
 .founder-message{margin:14px 0 0;font-size:18px;line-height:1.5;font-style:italic}
+.founder-quote{margin:0 0 24px;padding:18px 22px;border:2px solid var(--ink);border-left-width:8px;border-radius:18px;background:var(--surface)}
+.founder-quote blockquote{margin:0}
+.founder-quote blockquote p{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(22px,2.4vw,30px);line-height:1.15;color:#4a1606}
+.founder-quote figcaption{margin-top:6px;font-size:14px;font-weight:700;color:#b0186a}
+.founder-quote .founder-message{margin-top:12px;font-size:17px;font-style:normal}
 .story-videos{margin-bottom:clamp(56px,7vw,96px)}
 .story-video-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
 .story-video{margin:0;min-width:0}
@@ -4892,7 +4897,8 @@ html{scroll-padding-top:calc(var(--header-h) + 12px)}
   .pdp-select select{font-size:15px}
 }
 @media(prefers-reduced-motion:reduce){.pdp-add,.pdp-quote,.pdp-related-card,.pdp-accordion-icon{transition:none}}
-.pdp-badge-ring{rotate:105deg}
+.pdp-badge-ring{rotate:0deg}
+@media(min-width:1001px){.pdp-badge:has(.pdp-badge-ring){margin-top:22px}}
 @media(max-width:1000px){.pdp-badges{align-items:center}.pdp-badge{flex:none;height:auto;padding:10%;font-size:clamp(11px,2.9vw,16px);overflow-wrap:anywhere}}
 @media(max-width:560px){.pdp-quote,.pdp-add{font-size:17px;min-height:58px;padding:0 18px}.pdp-related ul{grid-template-columns:repeat(2,minmax(0,1fr))}.pdp-related-name{font-size:15px}.pdp-related-card{padding:8px 8px 14px;border-radius:22px}.pdp-related-media{border-radius:16px}}
 .pdp-added{margin:0;font-weight:700;color:var(--ink)}
@@ -5147,9 +5153,9 @@ html{scroll-padding-top:calc(var(--header-h) + 12px)}
 .pc-cover-lead{max-width:540px;margin:20px 0 0!important;font-size:19px;line-height:1.4;font-weight:500}
 .pc-cover-cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:auto 0 0;padding:36px 0 0;list-style:none}
 .pc-cover-cat{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 12px 16px;border:3px solid var(--ink);border-radius:20px;background:var(--surface);color:var(--ink);text-align:center}
-.pc-cover-cat.is-makhana{background:#ffaaf1}
-.pc-cover-cat.is-puffs{background:#d2e796}
-.pc-cover-cat.is-freeze-dried-fruits{background:#b8defa}
+.pc-cover-cat.is-makhana{background:#4f227c;color:#ffaaf1;border-color:#ffaaf1}
+.pc-cover-cat.is-puffs{background:#d2e796;color:#3330af}
+.pc-cover-cat.is-freeze-dried-fruits{background:#d94508;color:#f7dd54}
 .pc-cover-cat img{width:100%;max-width:190px;height:auto;aspect-ratio:1}
 .pc-cover-cat strong{font-family:var(--display);font-size:18px;line-height:1.05;text-transform:uppercase}
 .pc-cover-cat span{font-size:13px;font-weight:600}
@@ -5218,6 +5224,15 @@ html{scroll-padding-top:calc(var(--header-h) + 12px)}
 .pc-packs .icon{flex:none;width:18px;height:18px}
 .pc-packs p{margin:0;font-size:12px}
 .pc-services{--pc-bg:#efdff3;--pc-title:#45195a}
+/* Client 2026-12-03: more breathing room in the private-label block. */
+.pc-services .pc-lead{margin-bottom:22px}
+.pc-services .pc-offers{gap:16px;margin-bottom:26px}
+.pc-services .pc-offers li{padding:16px 18px}
+.pc-services .pc-steps.is-row{gap:14px}
+.pc-services .pc-steps li{padding:14px 14px 14px 50px}
+.pc-services .pc-segments{gap:16px}
+.pc-services .pc-segments li{padding:16px 18px}
+.pc-services .pc-steps + .pc-h2{margin-top:40px}
 .pc-offers,.pc-segments{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
 .pc-offers li,.pc-segments li{padding:12px 14px;border:2px solid var(--ink);border-radius:16px;background:var(--surface)}
 .pc-offers strong,.pc-segments strong{display:flex;align-items:center;gap:6px;margin-bottom:4px;font-family:var(--display);font-size:13.5px;line-height:1.15;text-transform:uppercase}
@@ -5281,7 +5296,9 @@ html{scroll-padding-top:calc(var(--header-h) + 12px)}
 .pdp-main{background:var(--surface);border:3px solid var(--ink);box-shadow:0 7px 0 var(--ink)}
 .pdp-main img{filter:drop-shadow(0 16px 14px #26081730)}
 .pc-product-tile{background:var(--surface)}
-.mega-card-media{background:var(--surface);border:2px solid var(--ink)}
+/* Client 2026-12-03: menu cards use the "Our categories" tile colours again. */
+.mega-card-media{border:2px solid var(--ink)}
+.mega-card-media .product-photo{background:transparent}
 
 /* Hero: white sketched outline around every banner product (client reference 2026-11-25) */
 .hero-doodle-defs{position:absolute;width:0;height:0;overflow:hidden}
@@ -5322,6 +5339,7 @@ html{scroll-padding-top:calc(var(--header-h) + 12px)}
 .sticker-word.tone-yellow{background:#ffd23f;color:#b3261e}
 .sticker-word.tone-purple{background:#4b1650;color:#ffb347}
 .sticker-word.tone-red{background:#e8441f;color:#fff6e8}
+.sticker-word.tone-orange{background:#f28c28;color:#4a1606}
 .sticker-word.tone-pink{background:#b0186a;color:#ffd9ec}
 
 /* Catalogue cover letterhead (client 2026-11-30: logo too small, odd position). */
@@ -5329,6 +5347,17 @@ html{scroll-padding-top:calc(var(--header-h) + 12px)}
 .pc-cover-logo{align-self:center;width:min(440px,80%);padding:0;border:0;border-radius:0;background:none}
 .pc-cover .sticker-heading-wrap.is-lg{margin-top:48px}
 @media(max-width:640px){.pc-cover-brand{margin:-26px -20px 0;padding:20px}.pc-cover-logo{width:min(300px,85%)}.pc-cover .sticker-heading-wrap.is-lg{margin-top:28px}}
+
+/* Client mock-up 2026-12-03: navy cover with a white logo tab top-left; pastel backgrounds on the inner pages. */
+.pc-cover{background:#1e3266}
+.pc-cover-brand{align-self:flex-start;margin:-44px 0 0;padding:26px 40px 22px;border:0;border-radius:0 0 22px 22px}
+.pc-cover-logo{width:240px}
+.pc-cover .sticker-kicker{color:#fff6e8}
+.pc-cover-makhana{position:absolute;z-index:2;top:118px;left:566px;width:92px;height:auto;rotate:14deg;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))}
+.pc-cover-cat.is-makhana{border-color:var(--ink)}
+.pc-cover-services li{border-color:#fff6e8}
+.pc-contact{--pc-bg:#fde4ee}
+@media(max-width:640px){.pc-cover-brand{margin:-26px 0 0;padding:16px 22px}.pc-cover-logo{width:170px}.pc-cover-makhana{top:88px;left:auto;right:16px;width:54px}}
 
 /* Catalogue 2026-11-30: emoji badges on services cards, longer About text, Let's talk first on the contact sheet. */
 .pc-offers li.has-emoji,.pc-segments li.has-emoji{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:12px;align-items:start}
@@ -5342,3 +5371,42 @@ html{scroll-padding-top:calc(var(--header-h) + 12px)}
 .pc-contact .pc-contact-card{margin-top:0;margin-bottom:26px}
 .pc-process li strong{display:inline}
 .pc-process span{display:grid}
+
+/* Category cards: one item per chip, and the same badge style on every card (client 2026-12-03). */
+.category-cards .category-tile .category-tile-count{padding:5px 14px;border:0;background:#4a1606;color:#fff6e8}
+.category-cards .category-tile .category-tile-tagline>span:not(.sr-only){background:#fff6e8;color:#4a1606}
+
+/* Catalogue product badges styled like the website's "Why choose us" badges (client 2026-12-03). */
+.pc-badges{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 14px;padding:0;list-style:none}
+.pc-badges li{display:inline-flex;align-items:center;gap:6px;padding:5px 13px;border:2px solid var(--ink);border-radius:999px;box-shadow:0 3px 0 var(--ink);font-weight:800;font-size:11.5px;letter-spacing:.04em;line-height:1.2;text-transform:uppercase}
+.pc-badges .icon{flex:none;width:15px;height:15px}
+.pc-badges li:nth-child(1){background:#176b5f;color:#f7dd54;rotate:-2deg}
+.pc-badges li:nth-child(2){background:#4f227c;color:#ffaaf1;rotate:1.5deg}
+.pc-badges li:nth-child(3){background:#3330af;color:#b8defa;rotate:-1deg}
+
+/* Floating snacks on every page (client 2026-12-03). Where <main> is a centred .shell, stretch the layer to the viewport edges. */
+@media(min-width:1024px){.shell > .snack-side-decor{inset:0 calc(50% - 50vw)}}
+
+/* Packing promises as coloured, tilted badges like "Why choose us" (client 2026-12-03). */
+.pack-promises{gap:12px}
+.pack-promises li{gap:8px;min-height:44px;padding:8px 18px;border:2px solid var(--ink);box-shadow:0 4px 0 var(--ink);font-weight:800;font-size:14px;letter-spacing:.04em;text-transform:uppercase}
+.pack-promises .icon{width:19px;height:19px}
+.pack-promises li:nth-child(4n+1){background:#176b5f;color:#f7dd54;rotate:-2deg}
+.pack-promises li:nth-child(4n+2){background:#4f227c;color:#ffaaf1;rotate:1.5deg}
+.pack-promises li:nth-child(4n+3){background:#3330af;color:#b8defa;rotate:-1deg}
+.pack-promises li:nth-child(4n+4){background:#e8441f;color:#fff6e8;rotate:1deg}
+.pc-badges li:nth-child(4){background:#e8441f;color:#fff6e8;rotate:1deg}
+@media(prefers-reduced-motion:reduce){.pack-promises li,.pc-badges li{rotate:none}}
+
+/* Home About Us: centred heading spanning both columns (client 2026-12-03). */
+.home-about-header{grid-column:1 / -1;margin-bottom:0}
+
+/* Our Story: breathing room between the videos and the founder card (client 2026-12-03). */
+.story-page .story-videos + .founder-card{margin-top:clamp(56px,7vw,96px)}
+
+/* Catalogue cover on a light pastel like the inner pages (client 2026-12-03), so text turns dark. */
+.pc-cover{background:#e4e9fb;color:var(--ink)}
+.pc-cover .sticker-kicker{color:#1e3266}
+.pc-cover-brand{border:3px solid var(--ink);border-top:0}
+.pc-cover-services li{border-color:var(--ink);color:var(--ink)}
+.pc-cover-foot{border-top-color:#1e326640}

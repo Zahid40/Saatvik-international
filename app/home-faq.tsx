@@ -135,7 +135,7 @@ export function HomeFaq() {
     <section className="faq-folders-section shell" id="faq" aria-labelledby="home-faq-title">
       <header className="faq-folders-header">
         <StickerHeading id="home-faq-title" size="md" kicker="Frequently asked questions"
-          rows={[[{ text: 'Got', tone: 'pink' }], [{ text: 'Questions?', tone: 'purple' }]]} />
+          rows={[[{ text: 'Got', tone: 'lime' }], [{ text: 'Questions?', tone: 'red' }]]} />
       </header>
       <div className="faq-folders-layout">
         <div className="faq-folders-photo">

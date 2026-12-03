@@ -5,6 +5,7 @@ import { APP_CONFIG } from '@/config/APP_CONFIG';
 import { HomeTradeEnquiry } from '../home-trade-enquiry';
 import { PageHero } from '../page-hero';
 import { Icon } from '../visuals';
+import { FloatingSnackDecor } from '../floating-snack-decor';
 
 export const metadata: Metadata = {
   title: exportSeo.title,
@@ -16,6 +17,7 @@ export const metadata: Metadata = {
 export default function ExportQueryPage() {
   return (
     <main id="main" className="content-page export-query-page">
+      <FloatingSnackDecor />
       <div className="shell">
         <nav className="breadcrumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span aria-hidden="true">/</span><span aria-current="page">Export Query</span></nav>
         <PageHero id="export-query-title" tone="blue" kicker="International sourcing enquiries"

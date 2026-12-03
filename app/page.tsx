@@ -41,7 +41,7 @@ export default function Page() {
         <div className="bundle">
           <div className="bundle-copy">
             <StickerHeading id="bundle-title" size="md" align="start" onDark kicker="One enquiry, many products"
-              rows={[[{ text: 'Mix', tone: 'lime' }, { text: 'your', tone: 'pink', small: true }], [{ text: 'Range', tone: 'yellow' }]]} />
+              rows={[[{ text: 'Mix', tone: 'lime' }, { text: 'your', tone: 'pink', small: true }], [{ text: 'Range', tone: 'orange' }]]} />
             <p>Add makhana, puffs and freeze-dried fruits to one enquiry, and we will quote for the full list together.</p>
             <a className="button yellow" href="#enquiry">Start an Enquiry <Icon name="arrow" /></a>
           </div>

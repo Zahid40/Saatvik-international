@@ -10,6 +10,7 @@ import { freezeDryingIntro, freezeDryingSteps, packingPromises, productDetail, t
 import { Icon } from '../../visuals';
 import { ProductCard } from '../../lineup';
 import { ProductEnquiry, type ProductOption } from './product-enquiry';
+import { FloatingSnackDecor } from '../../floating-snack-decor';
 
 const themeStyle = (theme: ProductTheme) => ({ '--pdp-bg': theme.bg, '--pdp-tile': theme.tile, '--pdp-title': theme.title, '--pdp-on-tile': theme.onTile }) as CSSProperties;
 
@@ -55,6 +56,7 @@ export default async function ProductPage({ params }: Params) {
 
   return (
     <main id="main" className={`pdp-page pdp-${product.category}`} style={themeStyle(themeFor(product.id))}>
+      <FloatingSnackDecor />
       <div className="shell">
         <nav className="breadcrumbs" aria-label="Breadcrumb">
           <Link href="/">Home</Link><span aria-hidden="true">/</span>
@@ -75,8 +77,13 @@ export default async function ProductPage({ params }: Params) {
                   <span>{badge}</span>
                   {index === 2 && (
                     <svg className="pdp-badge-ring" viewBox="0 0 200 200" aria-hidden="true">
-                      <defs><path id={`ring-${product.id}`} d="M100 100 m-88 0 a88 88 0 1 0 176 0 a88 88 0 1 0 -176 0" /></defs>
-                      <text><textPath href={`#ring-${product.id}`} startOffset="2%">FOOD-GRADE PACKING · BETTER SHELF LIFE</textPath></text>
+                      {/* Seal-style ring: top arc runs clockwise and bottom arc left to right, so both read upright. */}
+                      <defs>
+                        <path id={`ring-top-${product.id}`} d="M12 100 a88 88 0 0 1 176 0" />
+                        <path id={`ring-bottom-${product.id}`} d="M2 100 a98 98 0 0 0 196 0" />
+                      </defs>
+                      <text textAnchor="middle"><textPath href={`#ring-top-${product.id}`} startOffset="50%">FOOD-GRADE PACKING</textPath></text>
+                      <text textAnchor="middle"><textPath href={`#ring-bottom-${product.id}`} startOffset="50%">BETTER SHELF LIFE</textPath></text>
                     </svg>
                   )}
                 </li>

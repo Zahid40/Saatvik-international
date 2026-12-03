@@ -6,6 +6,8 @@ export interface Founder {
   name: string;
   /** e.g. "Founder" or "Founder & Director", exactly as the client words it. */
   role: string;
+  /** Short headline quote in the founder's words. */
+  quote?: string;
   /** Short message in the founder's words. */
   message?: string;
   photo?: { src: string; width: number; height: number };
@@ -28,6 +30,9 @@ export interface SiteVideo {
 export const founder: Founder | null = {
   name: 'Sahil Jain',
   role: 'Founder',
+  // Client 2026-12-03, verbatim.
+  quote: 'Every great partnership begins with trust.',
+  message: 'Our goal is not simply to supply products, but to build lasting relationships with businesses that value quality as much as we do. We look forward to growing together, across markets and borders.',
   photo: { src: '/assets/about/founder-sahil-jain.jpg', width: 1086, height: 1448 },
 };
 

@@ -46,35 +46,37 @@ export const packagingFormats: PackagingFormat[] = [
     id: 'pouches', icon: 'pouch', name: 'Pouches',
     text: 'Flat, lightweight pouches that are easy to stock, display and ship.',
     bestFor: 'Single-serve packs, vending and retail',
-    image: { src: '/assets/packaging/pouch.jpg', alt: 'Flat snack pouch', label: 'Flat pouch' },
+    image: { src: '/assets/packaging/pouch-saatvik.webp', alt: 'Flat snack pouch with the Saatvik International logo', label: 'Flat pouch' },
   },
   {
     id: 'stand-up-pouches', icon: 'standup-pouch', name: 'Stand-up pouches',
     text: 'Pouches with a base gusset that stand upright on the shelf, with a large front panel for your branding.',
     bestFor: 'Retail shelves and private-label brands',
-    image: { src: '/assets/packaging/stand-up-pouch.jpg', alt: 'Stand-up snack pouch', label: 'Stand-up pouch' },
+    image: { src: '/assets/packaging/stand-up-pouch-saatvik.webp', alt: 'Stand-up snack pouch with the Saatvik International logo', label: 'Stand-up pouch' },
   },
   {
     id: 'pillow-pouches', icon: 'pillow-pouch', name: 'Pillow pouches',
     text: 'The classic chip-style pack, cushioned with nitrogen to protect light, crunchy snacks.',
     bestFor: 'Puffs and flavoured makhana',
-    image: { src: '/assets/packaging/pillow-pouch.jpg', alt: 'Pillow pouch snack pack', label: 'Pillow pouch' },
+    image: { src: '/assets/packaging/pillow-pouch-saatvik.webp', alt: 'Pillow pouch snack pack with the Saatvik International logo', label: 'Pillow pouch' },
   },
   {
     id: 'jars', icon: 'jar', name: 'Jars',
     text: 'Clear, rigid jars that show the product inside, for premium retail and gifting.',
     bestFor: 'Makhana and freeze-dried fruits, gift packs',
     note: 'Not offered for puffs.',
-    image: { src: '/assets/packaging/jar.jpg', alt: 'Clear snack jar', label: 'Jar' },
+    image: { src: '/assets/packaging/jar-saatvik.webp', alt: 'Clear snack jar with the Saatvik International logo', label: 'Jar' },
   },
   {
     id: 'bulk-aluminium-pouches', icon: 'bulk-pack', name: 'Bulk aluminium pouches',
     text: 'Large aluminium pouches for bulk quantities, repacking and food service.',
     bestFor: 'Distributors, HORECA and B2B supply',
-    image: { src: '/assets/packaging/bulk-aluminium-pouch.jpg', alt: 'Bulk aluminium snack pouch', label: 'Bulk aluminium pouch' },
+    image: { src: '/assets/packaging/bulk-aluminium-pouch-saatvik.webp', alt: 'Bulk aluminium snack pouch with the Saatvik International logo', label: 'Bulk aluminium pouch' },
   },
 ];
 
+/** Badge icons, in the same order as packagingPromises. */
+export const packagingPromiseIcons = ['package-check', 'quality-check', 'clock', 'scale'] as const;
 export const packagingPromises = ['Every pack nitrogen flushed', 'Food-grade packing', 'Better shelf life across categories', 'Pack sizes confirmed per enquiry'];
 
 export interface Segment {

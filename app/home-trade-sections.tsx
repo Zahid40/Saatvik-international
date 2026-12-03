@@ -68,9 +68,13 @@ export function HomeExportsAndCertifications() {
         <h2 id="exports-title">Exports</h2>
         <p>We work with international buyers and importers. Share your destination country, products and quantities, and we will confirm supply, packing and documentation for that market.</p>
         <ul className="trust-points">
-          <li><Icon name="check" /> One quote for makhana, puffs and freeze-dried fruits</li>
-          <li><Icon name="check" /> Food-grade, nitrogen-flushed packing</li>
-          <li><Icon name="check" /> Documentation confirmed per destination</li>
+          {/* Client 2026-12-03, verbatim (home page only). */}
+          <li><Icon name="check" /> International export capabilities</li>
+          <li><Icon name="check" /> Logistics support</li>
+          <li><Icon name="check" /> Vast Product Portfolio</li>
+          <li><Icon name="check" /> Quality Assurance</li>
+          <li><Icon name="check" /> Clear Documents</li>
+          <li><Icon name="check" /> Flexible Export Packing Solutions</li>
         </ul>
         <Link className="button yellow" href="/export-query">Send an export query <Icon name="arrow" /></Link>
       </article>

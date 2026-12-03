@@ -420,11 +420,11 @@ export function createPackScene(container: HTMLElement, options: Options): PackS
 
   // ---------- motion ----------
   function render() {
-    turntable.rotation.y = angle;
-    // each pack also turns on its own axis so both show front and back
-    jar.rotation.y = angle * 0.6;
-    pouch.rotation.y = -angle * 0.4;
-    pillow.rotation.y = angle * 0.5;
+    // Client 2026-12-03: each pack spins in place on its own axis; the group no longer orbits,
+    // so the packs keep their positions and never pass in front of each other.
+    jar.rotation.y = angle;
+    pillow.rotation.y = angle;
+    pouch.rotation.y = angle;
     renderer.render(scene, camera);
   }
 

@@ -4,6 +4,7 @@ import { APP_CONFIG } from '@/config/APP_CONFIG';
 import { certifications } from '@/content/certifications';
 import { Icon } from '../visuals';
 import { PageHero } from '../page-hero';
+import { FloatingSnackDecor } from '../floating-snack-decor';
 
 export const metadata: Metadata = {
   title: APP_CONFIG.pageTitle('Certifications & Business Documents'),
@@ -13,6 +14,7 @@ export const metadata: Metadata = {
 export default function CertificationsPage() {
   return (
     <main id="main" className="content-page certifications-page shell">
+      <FloatingSnackDecor />
       <nav className="breadcrumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span aria-hidden="true">/</span><span aria-current="page">Certifications</span></nav>
       <PageHero id="certifications-title" tone="blue" kicker="Registrations held by Saatvik"
         rows={[[{ text: 'Our', tone: 'pink' }], [{ text: 'Certificates', tone: 'purple' }]]}

@@ -8,10 +8,12 @@ import { founder } from '@/content/company-media';
 export function HomeAbout() {
   return (
     <section className="home-about-section shell" id="story" aria-labelledby="home-about-title">
-      <div className="home-about-copy">
-        <StickerHeading id="home-about-title" size="md" align="start" rays={false}
-          kicker="Corporate · B2B · Wholesale · Export"
+      {/* Client 2026-12-03: heading centred above the section, like the other home sections. */}
+      <header className="section-header home-about-header">
+        <StickerHeading id="home-about-title" kicker="Corporate · B2B · Wholesale · Export"
           rows={[[{ text: 'About', tone: 'pink' }, { text: 'Us', tone: 'purple' }]]} />
+      </header>
+      <div className="home-about-copy">
         <p className="home-about-lead">{APP_CONFIG.tagline}.</p>
         <div className="home-about-body">
           <p><strong>{APP_CONFIG.name}</strong> was founded with a vision to connect quality food products with markets across the globe. With over 4 years of experience in the healthy snacking industry, we supply makhana, roasted snacks, millet-based puffs and freeze-dried fruits.</p>

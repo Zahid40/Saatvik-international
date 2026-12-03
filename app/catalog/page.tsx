@@ -6,6 +6,7 @@ import { PanelButton } from '../shop';
 import { Icon } from '../visuals';
 import { StickerHeading } from '../sticker-heading';
 import { APP_CONFIG } from '@/config/APP_CONFIG';
+import { FloatingSnackDecor } from '../floating-snack-decor';
 
 export const metadata = {
   title: catalogSeo.title,
@@ -16,6 +17,7 @@ export const metadata = {
 export default function Page() {
   return (
     <main id="main" className="collection-page">
+      <FloatingSnackDecor />
       <div className="shell">
         <nav className="breadcrumbs" aria-label="Breadcrumb">
           <Link href="/">Home</Link>

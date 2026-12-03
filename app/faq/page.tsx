@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { FaqClient } from './faq-client';
+import { FloatingSnackDecor } from '../floating-snack-decor';
 
 export const metadata = {
   title: 'Frequently Asked Questions (FAQ) | Saatvik International',
@@ -9,6 +10,7 @@ export const metadata = {
 export default function Page() {
   return (
     <main id="main" className="faq-page shell">
+      <FloatingSnackDecor />
       <nav className="breadcrumbs" aria-label="Breadcrumb">
         <Link href="/">Home</Link>
         <span aria-hidden="true">/</span>
