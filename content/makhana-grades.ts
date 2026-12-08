@@ -1,5 +1,5 @@
 // Raw makhana grades. Updated by the client on 2026-11-16 (second list, adds 7 sutta and replaces the
-// earlier 4/5/6 ranges): .agent/client/2026-11-16-makhana-flavours-grades.md. The earlier
+// earlier 4/5/6 ranges): .agents/client/2026-11-16-makhana-flavours-grades.md. The earlier
 // "comparison at a glance" table covered only 4/5/6, so it was removed rather than extended by guesswork.
 
 export interface MakhanaGrade {

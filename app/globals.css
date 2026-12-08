@@ -4215,12 +4215,11 @@ h1,h2,h3{font-family:var(--display);font-weight:700}
 .testimonial-mark{font-family:var(--display);font-weight:700;font-size:88px;line-height:.6;height:.42em;color:var(--card-ink)}
 .testimonial-quote{flex:1;margin:0}
 .testimonial-quote p{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(19px,1.55vw,22px);line-height:1.28;letter-spacing:-.02em}
-.testimonial-caption{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:7px 16px;padding-top:18px;border-top:2px solid color-mix(in srgb,var(--card-ink) 22%,transparent)}
-.testimonial-avatar{grid-row:span 2;width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid var(--card-ink);background:var(--paper)}
+.testimonial-caption{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding-top:18px;border-top:2px solid color-mix(in srgb,var(--card-ink) 22%,transparent)}
 .testimonial-person{display:flex;flex-direction:column;gap:3px;min-width:0}
 .testimonial-name{font-family:var(--display);font-weight:700;font-size:19px;line-height:1;text-transform:uppercase}
 .testimonial-role{font-size:14px;line-height:1.3;font-weight:600}
-.testimonial-topic{grid-column:2;justify-self:start;padding:4px 11px;border-radius:12px;background:var(--card-ink);color:var(--card-bg);font-family:var(--display);font-weight:700;font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+.testimonial-topic{padding:4px 11px;border-radius:12px;background:var(--card-ink);color:var(--card-bg);font-family:var(--display);font-weight:700;font-size:12px;letter-spacing:.04em;text-transform:uppercase}
 .testimonial-controls{display:flex;align-items:center;justify-content:space-between;gap:16px}
 .testimonial-count{font-family:var(--display);font-weight:700;font-size:18px;color:#4f227c}
 .testimonial-buttons{display:flex;gap:12px}
@@ -4230,7 +4229,7 @@ h1,h2,h3{font-family:var(--display);font-weight:700}
 .slider-button:disabled{opacity:.35;cursor:default;box-shadow:none}
 @media(prefers-reduced-motion:reduce){.slider-button:is(:hover,:focus-visible){transform:none}}
 @media(max-width:1000px){.testimonial-track{--per-view:2}}
-@media(max-width:640px){.testimonial-track{grid-auto-columns:86%;column-gap:14px}.testimonial-figure{min-height:300px;padding:22px}.testimonial-avatar{width:72px;height:72px}.testimonial-caption{gap:6px 12px}}
+@media(max-width:640px){.testimonial-track{grid-auto-columns:86%;column-gap:14px}.testimonial-figure{min-height:280px;padding:22px}.testimonial-caption{gap:8px}}
 /* Shared heading size must beat older template rules like `.bundle h2` and `.cravings-heading h2`. */
 :root .sticker-heading-wrap .sticker-heading{font-size:var(--sticker-size);line-height:1;letter-spacing:-.01em;margin:0}
 
@@ -5296,9 +5295,9 @@ html{scroll-padding-top:calc(var(--header-h) + 12px)}
 .pdp-main{background:var(--surface);border:3px solid var(--ink);box-shadow:0 7px 0 var(--ink)}
 .pdp-main img{filter:drop-shadow(0 16px 14px #26081730)}
 .pc-product-tile{background:var(--surface)}
-/* Client 2026-12-03: menu cards use the "Our categories" tile colours again. */
+/* Client 2026-12-03 / 2026-12-08: menu cards and product cards show the category tile colours behind the bowls. */
 .mega-card-media{border:2px solid var(--ink)}
-.mega-card-media .product-photo{background:transparent}
+.mega-card-media .product-photo,.product-tile-media .product-photo.is-illustrative{background:transparent}
 
 /* Hero: white sketched outline around every banner product (client reference 2026-11-25) */
 .hero-doodle-defs{position:absolute;width:0;height:0;overflow:hidden}

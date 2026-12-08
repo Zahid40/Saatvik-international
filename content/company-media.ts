@@ -1,5 +1,5 @@
 // Client-supplied people and media for the About Us page and the home FAQ.
-// Fill these in only with what the client has sent (see .agent/client/open-questions.md, Q28 to Q30).
+// Fill these in only with what the client has sent (see .agents/client/open-questions.md, Q28 to Q30).
 // Empty values hide the block in production; development shows a labelled slot so the layout can be reviewed.
 
 export interface Founder {

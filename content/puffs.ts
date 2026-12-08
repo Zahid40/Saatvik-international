@@ -1,4 +1,4 @@
-// Puff descriptions and flavours, supplied by the client on 2026-11-20 (.agent/client/2026-11-20-puff-flavours.md).
+// Puff descriptions and flavours, supplied by the client on 2026-11-20 (.agents/client/2026-11-20-puff-flavours.md).
 // Descriptions are the client's text with spelling tidied. Millet Roasted Puffs has no flavour list yet (Q10).
 import { flavourList, type Flavour } from './flavours';
 

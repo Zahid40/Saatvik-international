@@ -1,4 +1,4 @@
-// Flavoured makhana range, supplied by the client on 2026-11-16 (.agent/client/2026-11-16-makhana-flavours-grades.md).
+// Flavoured makhana range, supplied by the client on 2026-11-16 (.agents/client/2026-11-16-makhana-flavours-grades.md).
 // Flavour names, colours and taste notes live in ./flavours.ts.
 import { flavourList } from './flavours';
 

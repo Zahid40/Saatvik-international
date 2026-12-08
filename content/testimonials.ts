@@ -8,8 +8,6 @@ export interface Testimonial {
   role: string;
   company?: string;
   city?: string;
-  /** Square photo, shown in a circle. */
-  avatar?: string;
   /** Product or service the quote is about. */
   topic?: string;
 }
@@ -22,7 +20,6 @@ export const testimonials: readonly Testimonial[] = [
     role: 'Purchase manager',
     company: 'Regional distributor',
     city: 'Nagpur',
-    avatar: '/assets/testimonials/arjun-distributor.webp',
     topic: 'Makhana',
   },
   {
@@ -32,7 +29,6 @@ export const testimonials: readonly Testimonial[] = [
     role: 'Founder',
     company: 'D2C snack brand',
     city: 'Pune',
-    avatar: '/assets/testimonials/neha-brand.webp',
     topic: 'Product sourcing',
   },
   {
@@ -42,7 +38,6 @@ export const testimonials: readonly Testimonial[] = [
     role: 'Category buyer',
     company: 'Grocery chain',
     city: 'Mumbai',
-    avatar: '/assets/testimonials/imran-retail.webp',
     topic: 'Puffs',
   },
   {
@@ -52,7 +47,6 @@ export const testimonials: readonly Testimonial[] = [
     role: 'Owner',
     company: 'Café group',
     city: 'Bengaluru',
-    avatar: '/assets/testimonials/priya-horeca.webp',
     topic: 'Freeze-dried fruits',
   },
   {
@@ -62,7 +56,6 @@ export const testimonials: readonly Testimonial[] = [
     role: 'Director',
     company: 'Corporate procurement company',
     city: 'New Delhi',
-    avatar: '/assets/testimonials/karan-corporate.webp',
     topic: 'Corporate',
   },
   {
@@ -72,7 +65,6 @@ export const testimonials: readonly Testimonial[] = [
     role: 'Proprietor',
     company: 'Dry fruit wholesaler',
     city: 'Indore',
-    avatar: '/assets/testimonials/vikram-wholesale.webp',
     topic: 'Wholesale',
   },
   {
@@ -82,7 +74,6 @@ export const testimonials: readonly Testimonial[] = [
     role: 'Co-founder',
     company: 'Nutrition brand',
     city: 'Hyderabad',
-    avatar: '/assets/testimonials/ananya-brand.webp',
     topic: 'Freeze-dried fruits',
   },
   {
@@ -92,7 +83,6 @@ export const testimonials: readonly Testimonial[] = [
     role: 'Procurement lead',
     company: 'Food importer',
     city: 'Dubai',
-    avatar: '/assets/testimonials/sana-import.webp',
     topic: 'Export',
   },
 ];

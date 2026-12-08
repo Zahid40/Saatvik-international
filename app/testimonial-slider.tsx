@@ -20,7 +20,6 @@ export function TestimonialSlider({ items }: { items: readonly Testimonial[] }) 
         <span className="testimonial-mark" aria-hidden="true">“</span>
         <blockquote className="testimonial-quote"><p>{item.quote}</p></blockquote>
         <figcaption className="testimonial-caption">
-          {item.avatar && <img className="testimonial-avatar" src={item.avatar} width={84} height={84} alt="" loading="lazy" decoding="async" />}
           <span className="testimonial-person">
             <span className="testimonial-name">{item.name}</span>
             <span className="testimonial-role">{[item.role, item.company].filter(Boolean).join(', ')}{item.city ? ` · ${item.city}` : ''}</span>

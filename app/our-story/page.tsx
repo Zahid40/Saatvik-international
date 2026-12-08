@@ -11,7 +11,7 @@ import { aboutUsParagraphs } from '@/content/processes';
 import { founder, manufacturingVideos, showDraftSlots } from '@/content/company-media';
 import { FloatingSnackDecor } from '../floating-snack-decor';
 
-// About Us / Our Story. Copy supplied verbatim by the client on 2026-11-16 (.agent/client/2026-11-16-our-story.md).
+// About Us / Our Story. Copy supplied verbatim by the client on 2026-11-16 (.agents/client/2026-11-16-our-story.md).
 
 export const metadata: Metadata = {
   title: APP_CONFIG.pageTitle('About Us'),

@@ -4,7 +4,7 @@
  * Paste this into the sheet's Extensions → Apps Script, set SECRET (and NOTIFY_EMAIL if wanted),
  * then Deploy → New deployment → Web app (Execute as: Me, Who has access: Anyone).
  * Put the /exec URL in ENQUIRY_SHEET_WEBHOOK_URL and the same secret in ENQUIRY_SHEET_SECRET.
- * Full steps: .agent/developer/enquiry-flow.md
+ * Full steps: .agents/developer/enquiry-flow.md
  */
 
 /** Must equal ENQUIRY_SHEET_SECRET on the website. Long random string; never commit the real value. */

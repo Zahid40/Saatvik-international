@@ -3,7 +3,7 @@ import { StickerHeading } from './sticker-heading';
 
 // "Why Choose Us" (client feedback 2026-11-16): replaces "Better for business".
 // The four points and "No palm oil" were supplied by the client on 2026-11-16 (see
-// .agent/client/facts.md). Do not add numbers (MOQ quantities, test counts) until the client confirms them.
+// .agents/client/facts.md). Do not add numbers (MOQ quantities, test counts) until the client confirms them.
 
 interface Reason {
   icon: IconName;

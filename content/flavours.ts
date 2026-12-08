@@ -4,7 +4,7 @@
 // Dot colours are design choices that hint at each seasoning; they are not product claims.
 // Taste notes are MaximiseTeck copy, pending client confirmation (Q34). Keep them to taste only:
 // no ingredients beyond the flavour name, no allergens, nutrition or health claims
-// (.agent/knowledge/content-and-claims.md).
+// (.agents/knowledge/content-and-claims.md).
 
 export interface Flavour {
   id: string;

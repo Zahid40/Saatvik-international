@@ -7,7 +7,7 @@ import { StickerHeading } from './sticker-heading';
 import { APP_CONFIG } from '@/config/APP_CONFIG';
 
 // FAQ "folder" accordion (Paper design, 2026-11-12).
-// Answers use only facts from .agent/client/. Run skills/review-claims.md before changing them.
+// Answers use only facts from .agents/client/. Run skills/review-claims.md before changing them.
 
 interface FaqItem {
   id: string;

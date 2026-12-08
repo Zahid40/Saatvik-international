@@ -1,6 +1,6 @@
 // Services content (client 2026-11-20: "private label needs to be more descriptive", "corporate & bulk same",
 // "packaging options need description with photos", "all packaging will be nitrogen flushed").
-// Facts come from .agent/client/: company-profile.md (private label, target customers), 2026-11-16 feedback
+// Facts come from .agents/client/: company-profile.md (private label, target customers), 2026-11-16 feedback
 // (packing formats, food grade, low MOQ, corporate offers) and 2026-11-20 notes. Nothing here promises lead
 // times, label design, FSSAI labelling or MOQ figures (Q12, Q15).
 // Images: drop files at these paths in /public; until then the page shows a "photo coming soon" tile.

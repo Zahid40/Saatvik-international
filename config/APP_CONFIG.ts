@@ -1,7 +1,7 @@
 /**
  * APP_CONFIG: single source of truth for business, contact and site constants.
  *
- * Every value must come from the client (see .agent/client/facts.md). Never add an
+ * Every value must come from the client (see .agents/client/facts.md). Never add an
  * unconfirmed fact here: certifications, MOQs, years in business, etc. go in only
  * once the client supplies them. Import as: `import { APP_CONFIG } from '@/config/APP_CONFIG'`.
  */

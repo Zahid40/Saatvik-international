@@ -1,5 +1,5 @@
 // Product catalogue. Data only: safe to import from server routes and client components.
-// Source of truth: .agent/client/product-notes.md.
+// Source of truth: .agents/client/product-notes.md.
 // Never add prices. Current images are labelled illustrative visuals, not client product photography.
 
 export type CategoryId = 'makhana' | 'puffs' | 'freeze-dried-fruits';

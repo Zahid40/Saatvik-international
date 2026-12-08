@@ -1,4 +1,4 @@
-# .agent: project guidance
+# .agents: project guidance
 
 The single source of guidance for any coding agent or developer on this project. It is tool-neutral plain Markdown. `AGENTS.md` at the repo root is the entry point, and `CLAUDE.md` imports it.
 
@@ -8,7 +8,7 @@ The single source of guidance for any coding agent or developer on this project.
 AGENTS.md                  entry point, read by most coding agents
 CLAUDE.md                  imports AGENTS.md for Claude Code
 assets/brand/              logo source files and business card
-.agent/
+.agents/
   instructions.md          always-on rules
   decisions.md             decision log: accepted and proposed
   client/                  what the client said (verbatim + confirmed facts)
@@ -43,8 +43,8 @@ The shape borrows from Vercel eve, where a folder of files defines an agent: `in
 
 | eve | Here | Note |
 |---|---|---|
-| `agent/instructions.md` | `.agent/instructions.md` | Same role |
-| `agent/skills/` | `.agent/skills/` | Same role |
+| `agent/instructions.md` | `.agents/instructions.md` | Same role |
+| `agent/skills/` | `.agents/skills/` | Same role |
 | `agent/agent.ts`, `tools/`, `channels/`, `schedules/`, `subagents/` | Not used | These configure a running AI agent. This project is a website, so it has no agent runtime |
 | None | `client/`, `developer/`, `knowledge/`, `decisions.md` | Project-specific knowledge |
 

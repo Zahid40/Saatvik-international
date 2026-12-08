@@ -67,7 +67,7 @@ function brandMark(ctx: CanvasRenderingContext2D, cx: number, cy: number, scale:
 }
 
 /** Wrap-around jar label: front panel with the brand mark, back panel with pack notes. */
-function jarLabel(): THREE.CanvasTexture {
+function jarLabel(maxAnisotropy: number): THREE.CanvasTexture {
   const canvas = document.createElement('canvas');
   canvas.width = 2048;
   canvas.height = 820;
@@ -82,29 +82,29 @@ function jarLabel(): THREE.CanvasTexture {
   ctx.fillRect(0, 70, canvas.width, 12);
   ctx.fillRect(0, canvas.height - 82, canvas.width, 12);
 
-  // Front (u = 0.5 faces the camera at rotation 0).
+  // Front (u = 0.5 faces the camera at rotation 0 with texture offset.x = 0.5).
   const fx = canvas.width * 0.5;
-  brandMark(ctx, fx, 250, 1.05);
-  text(ctx, 'ROASTED MAKHANA', fx, 470, 72, GREEN, 800, 'Ubuntu, Arial, sans-serif');
-  pill(ctx, fx, 575, 380, 80, '#e4512c');
-  text(ctx, 'PERI PERI', fx, 577, 44, CREAM, 800);
-  text(ctx, 'Nitrogen flushed · Food-grade pack', fx, 672, 32, INK, 600);
+  brandMark(ctx, fx, 245, 1.08);
+  text(ctx, 'ROASTED MAKHANA', fx, 468, 76, GREEN, 800, 'Ubuntu, Arial, sans-serif');
+  pill(ctx, fx, 575, 390, 82, '#e4512c');
+  text(ctx, 'PERI PERI', fx, 577, 46, CREAM, 800);
+  text(ctx, 'Nitrogen flushed · Food-grade pack', fx, 674, 36, INK, 700);
 
   // Back
   for (const bx of [canvas.width * 0.0, canvas.width * 1.0]) {
-    text(ctx, 'PRIVATE LABEL', bx, 300, 54, GREEN, 800, 'Ubuntu, Arial, sans-serif');
-    text(ctx, 'Your product · Your flavour', bx, 390, 36, INK, 600);
-    text(ctx, 'Your pack format', bx, 445, 36, INK, 600);
-    text(ctx, 'Nitrogen flushed', bx, 560, 30, GOLD, 700);
+    text(ctx, 'PRIVATE LABEL', bx, 290, 64, GREEN, 800, 'Ubuntu, Arial, sans-serif');
+    text(ctx, 'Your product · Your flavour', bx, 385, 42, INK, 700);
+    text(ctx, 'Your pack format', bx, 446, 42, INK, 700);
+    text(ctx, 'Nitrogen flushed', bx, 560, 36, GREEN, 800);
   }
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
-  texture.anisotropy = 8;
+  texture.anisotropy = maxAnisotropy;
   return texture;
 }
 
 /** Front face of the stand-up pouch. */
-function pouchFront(back = false): THREE.CanvasTexture {
+function pouchFront(back = false, maxAnisotropy = 8): THREE.CanvasTexture {
   const canvas = document.createElement('canvas');
   canvas.width = 1024;
   canvas.height = 1400;
@@ -131,23 +131,23 @@ function pouchFront(back = false): THREE.CanvasTexture {
     text(ctx, 'JOWAR PUFFS', cx, 650, 82, GREEN, 800, 'Ubuntu, Arial, sans-serif');
     pill(ctx, cx, 770, 420, 90, '#c7712a');
     text(ctx, 'MASALA', cx, 772, 50, CREAM, 800);
-    text(ctx, 'Millet-based puffs', cx, 900, 40, INK, 600);
-    text(ctx, 'Nitrogen flushed', cx, 1010, 38, GOLD, 700);
+    text(ctx, 'Millet-based puffs', cx, 900, 44, INK, 700);
+    text(ctx, 'Nitrogen flushed', cx, 1010, 42, GREEN, 800);
   } else {
     text(ctx, 'YOUR BRAND,', cx, 470, 76, GREEN, 800, 'Ubuntu, Arial, sans-serif');
     text(ctx, 'OUR SUPPLY', cx, 560, 76, GREEN, 800, 'Ubuntu, Arial, sans-serif');
-    text(ctx, 'Product · Flavour · Pack', cx, 700, 40, INK, 600);
+    text(ctx, 'Product · Flavour · Pack', cx, 700, 44, INK, 700);
     brandMark(ctx, cx, 940, 0.85);
   }
-  text(ctx, 'FOOD-GRADE PACKING', cx, 1250, 44, CREAM, 800);
+  text(ctx, 'FOOD-GRADE PACKING', cx, 1250, 46, CREAM, 800);
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
-  texture.anisotropy = 8;
+  texture.anisotropy = maxAnisotropy;
   return texture;
 }
 
 /** Front/back of the pillow pouch: plum film, cream window panel, peri-peri makhana example. */
-function pillowFront(back = false): THREE.CanvasTexture {
+function pillowFront(back = false, maxAnisotropy = 8): THREE.CanvasTexture {
   const canvas = document.createElement('canvas');
   canvas.width = 1024;
   canvas.height = 1300;
@@ -173,11 +173,11 @@ function pillowFront(back = false): THREE.CanvasTexture {
   ctx.stroke();
   if (!back) {
     brandMark(ctx, cx, 420, 1.1);
-    text(ctx, 'ROASTED MAKHANA', cx, 610, 70, PLUM, 800, 'Ubuntu, Arial, sans-serif');
+    text(ctx, 'ROASTED MAKHANA', cx, 610, 72, PLUM, 800, 'Ubuntu, Arial, sans-serif');
     pill(ctx, cx, 730, 440, 92, PERI);
     text(ctx, 'PERI PERI', cx, 732, 52, CREAM, 800);
-    text(ctx, 'Nitrogen flushed', cx, 880, 40, GOLD, 700);
-    text(ctx, 'Pillow pouch', cx, 960, 36, INK, 600);
+    text(ctx, 'Nitrogen flushed', cx, 880, 44, PLUM, 800);
+    text(ctx, 'Pillow pouch', cx, 960, 40, INK, 700);
   } else {
     // back fin seal down the centre, with a soft shadow either side
     ctx.fillStyle = '#00000022';
@@ -195,13 +195,13 @@ function pillowFront(back = false): THREE.CanvasTexture {
     ctx.stroke();
     text(ctx, 'YOUR BRAND,', cx, 430, 74, PLUM, 800, 'Ubuntu, Arial, sans-serif');
     text(ctx, 'OUR SUPPLY', cx, 520, 74, PLUM, 800, 'Ubuntu, Arial, sans-serif');
-    text(ctx, 'Pouch · Stand-up · Pillow · Jar', cx, 650, 36, INK, 600);
+    text(ctx, 'Pouch · Stand-up · Pillow · Jar', cx, 650, 40, INK, 700);
     brandMark(ctx, cx, 880, 0.8);
   }
-  text(ctx, 'FOOD-GRADE PACKING', cx, 1150, 44, CREAM, 800);
+  text(ctx, 'FOOD-GRADE PACKING', cx, 1150, 46, CREAM, 800);
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
-  texture.anisotropy = 8;
+  texture.anisotropy = maxAnisotropy;
   return texture;
 }
 
@@ -250,16 +250,18 @@ function pouchFace(width: number, height: number, bulge: number, gusset: number)
 
 export function createPackScene(container: HTMLElement, options: Options): PackScene {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 3));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.05;
   container.appendChild(renderer.domElement);
 
+  const maxAnisotropy = Math.min(16, renderer.capabilities.getMaxAnisotropy() || 8);
+
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
-  camera.position.set(0, 0.6, 11);
-  camera.lookAt(0, 0.1, 0);
+  camera.position.set(0, 0.55, 11);
+  camera.lookAt(0, 0.02, 0);
 
   scene.add(new THREE.HemisphereLight('#fff6e8', '#7a4a2a', 1.6));
   const key = new THREE.DirectionalLight('#ffffff', 2.2);
@@ -278,18 +280,21 @@ export function createPackScene(container: HTMLElement, options: Options): PackS
   let disposed = false;
   let frame = 0;
   let last = 0;
-  let angle = -0.35;
+  let cycleTime = 0;
+  const autoAngles = [0, 0, 0];
+  const dragAngles = [0, 0, 0];
   let velocity = 0;
   let dragging = false;
+  let dragPack = 0;
   let lastX = 0;
 
   // ---------- jar ----------
   const jar = new THREE.Group();
-  jar.position.set(-2.45, -0.2, 0);
+  jar.position.set(-2.26, -0.2, 0);
   const jarR = 1.05, jarH = 2.9;
   const body = new THREE.Mesh(
     new THREE.CylinderGeometry(jarR, jarR, jarH, 64, 1, true),
-    new THREE.MeshPhysicalMaterial({ color: '#ffffff', transparent: true, opacity: 0.28, roughness: 0.08, metalness: 0, clearcoat: 1, side: THREE.DoubleSide }),
+    new THREE.MeshPhysicalMaterial({ color: '#ffffff', transparent: true, opacity: 0.16, roughness: 0.06, metalness: 0, clearcoat: 1, side: THREE.DoubleSide }),
   );
   jar.add(body);
   // contents visible above and below the label
@@ -320,7 +325,7 @@ export function createPackScene(container: HTMLElement, options: Options): PackS
 
   // ---------- pouch ----------
   const pouch = new THREE.Group();
-  pouch.position.set(2.45, -0.05, 0);
+  pouch.position.set(2.26, -0.05, 0);
   const pw = 2.3, ph = 3.3;
   const frontMat = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.45, metalness: 0.05 });
   const backMat = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.45, metalness: 0.05 });
@@ -342,7 +347,7 @@ export function createPackScene(container: HTMLElement, options: Options): PackS
 
   // ---------- pillow pouch (client 2026-11-25) ----------
   const pillow = new THREE.Group();
-  pillow.position.set(0, -0.4, 0.55);
+  pillow.position.set(0, -0.36, 0.65);
   const lw = 2.0, lh = 2.7;
   const pillowFrontMat = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.4, metalness: 0.08 });
   const pillowBackMat = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.4, metalness: 0.08 });
@@ -383,19 +388,19 @@ export function createPackScene(container: HTMLElement, options: Options): PackS
   function applyTextures() {
     textures.forEach(t => t.dispose());
     textures.length = 0;
-    const jarTex = jarLabel();
-    const frontTex = pouchFront();
-    const backTex = pouchFront(true);
-    const pillowFrontTex = pillowFront();
-    const pillowBackTex = pillowFront(true);
+    const jarTex = jarLabel(maxAnisotropy);
+    const frontTex = pouchFront(false, maxAnisotropy);
+    const backTex = pouchFront(true, maxAnisotropy);
+    const pillowFrontTex = pillowFront(false, maxAnisotropy);
+    const pillowBackTex = pillowFront(true, maxAnisotropy);
     textures.push(jarTex, frontTex, backTex, pillowFrontTex, pillowBackTex);
     pillowFrontMat.map = pillowFrontTex;
     pillowBackMat.map = pillowBackTex;
     pillowFrontMat.needsUpdate = pillowBackMat.needsUpdate = true;
     labelMat.map = jarTex;
-    // Cylinder UV seam faces -z by default; offset so the front panel (u = 0.5) faces the camera.
+    // Cylinder UV u = 0 faces +z camera; front panel is drawn at u = 0.5, so shift by 0.5.
     jarTex.wrapS = THREE.RepeatWrapping;
-    jarTex.offset.x = 0.25;
+    jarTex.offset.x = 0.5;
     frontMat.map = frontTex;
     backMat.map = backTex;
     labelMat.needsUpdate = frontMat.needsUpdate = backMat.needsUpdate = true;
@@ -408,10 +413,13 @@ export function createPackScene(container: HTMLElement, options: Options): PackS
   function resize() {
     const { clientWidth: w, clientHeight: h } = container;
     if (!w || !h) return;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 3));
     renderer.setSize(w, h, false);
-    camera.aspect = w / h;
-    // keep both packs in frame on narrow screens
-    camera.position.z = w / h < 0.9 ? 19 : w / h < 1.2 ? 15.5 : w / h < 1.5 ? 13 : 11.6;
+    const aspect = w / h;
+    camera.aspect = aspect;
+    // Keep all three packs framed cleanly without excess distance zooming (keeps labels sharp on mobile).
+    const halfFov = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+    camera.position.z = Math.max(10.6, 3.72 / (halfFov * Math.max(aspect, 0.72)));
     camera.updateProjectionMatrix();
     render();
   }
@@ -419,13 +427,26 @@ export function createPackScene(container: HTMLElement, options: Options): PackS
   resizeObserver.observe(container);
 
   // ---------- motion ----------
+  const packs = [jar, pillow, pouch];
+  const HOLD_S = 0.45;
+  const SPIN_S = 4.4;
+  const SLOT_S = HOLD_S + SPIN_S;
+  const CYCLE_S = SLOT_S * packs.length;
+
   function render() {
-    // Client 2026-12-03: each pack spins in place on its own axis; the group no longer orbits,
-    // so the packs keep their positions and never pass in front of each other.
-    jar.rotation.y = angle;
-    pillow.rotation.y = angle;
-    pouch.rotation.y = angle;
+    packs.forEach((pack, i) => {
+      pack.rotation.y = autoAngles[i] + dragAngles[i];
+    });
     renderer.render(scene, camera);
+  }
+
+  function wrapAngle(a: number): number {
+    const wrapped = (a + Math.PI) % (Math.PI * 2);
+    return (wrapped < 0 ? wrapped + Math.PI * 2 : wrapped) - Math.PI;
+  }
+
+  function hasResidualDrag(): boolean {
+    return dragAngles.some(a => Math.abs(a) > 0.002);
   }
 
   function tick(now: number) {
@@ -435,10 +456,26 @@ export function createPackScene(container: HTMLElement, options: Options): PackS
     last = now;
     if (!dragging) {
       if (Math.abs(velocity) > 0.0005) {
-        angle += velocity;
+        dragAngles[dragPack] += velocity;
         velocity *= 0.94;
+        if (Math.abs(velocity) <= 0.0005) {
+          velocity = 0;
+          dragAngles[dragPack] = wrapAngle(dragAngles[dragPack]);
+        }
       } else if (!reduced) {
-        angle += dt * 0.45; // ~14 s per full turn
+        // One by one: each pack turns 360 deg in sequence while the others stay front-facing.
+        cycleTime = (cycleTime + dt) % CYCLE_S;
+        const activeIdx = Math.floor(cycleTime / SLOT_S);
+        const slotElapsed = cycleTime - activeIdx * SLOT_S;
+        const u = slotElapsed <= HOLD_S ? 0 : Math.min(1, (slotElapsed - HOLD_S) / SPIN_S);
+        const eased = 0.5 - 0.5 * Math.cos(Math.PI * u);
+        for (let i = 0; i < packs.length; i++) {
+          autoAngles[i] = i === activeIdx ? eased * Math.PI * 2 : 0;
+          if (Math.abs(dragAngles[i]) > 0.002) {
+            dragAngles[i] *= Math.exp(-3.5 * dt);
+            if (Math.abs(dragAngles[i]) <= 0.002) dragAngles[i] = 0;
+          }
+        }
       }
     }
     render();
@@ -453,8 +490,38 @@ export function createPackScene(container: HTMLElement, options: Options): PackS
 
   const canvas = renderer.domElement;
   canvas.style.touchAction = 'pan-y';
+  const raycaster = new THREE.Raycaster();
+  const pointerNdc = new THREE.Vector2();
+
+  function pickPack(event: PointerEvent): number {
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width && rect.height) {
+      pointerNdc.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+      pointerNdc.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+      raycaster.setFromCamera(pointerNdc, camera);
+      const hits = raycaster.intersectObjects(packs, true);
+      if (hits.length > 0) {
+        let obj: THREE.Object3D | null = hits[0].object;
+        while (obj) {
+          const idx = packs.indexOf(obj as THREE.Group);
+          if (idx !== -1) return idx;
+          obj = obj.parent;
+        }
+      }
+    }
+    // Fallback: rotate whichever pack is currently in turn.
+    return Math.floor(cycleTime / SLOT_S) % packs.length;
+  }
+
   function onDown(event: PointerEvent) {
     dragging = true;
+    dragPack = pickPack(event);
+    const activeIdx = Math.floor(cycleTime / SLOT_S) % packs.length;
+    dragAngles[dragPack] = wrapAngle(autoAngles[dragPack] + dragAngles[dragPack]);
+    autoAngles[dragPack] = 0;
+    if (dragPack === activeIdx) {
+      cycleTime = ((dragPack + 1) % packs.length) * SLOT_S;
+    }
     lastX = event.clientX;
     velocity = 0;
     canvas.setPointerCapture(event.pointerId);
@@ -464,12 +531,15 @@ export function createPackScene(container: HTMLElement, options: Options): PackS
     if (!dragging) return;
     const dx = event.clientX - lastX;
     lastX = event.clientX;
-    angle += dx * 0.01;
-    velocity = dx * 0.01;
+    dragAngles[dragPack] += dx * 0.012;
+    velocity = dx * 0.012;
     render();
   }
   function onUp(event: PointerEvent) {
     dragging = false;
+    if (hasResidualDrag() && Math.abs(velocity) <= 0.0005) {
+      dragAngles[dragPack] = wrapAngle(dragAngles[dragPack]);
+    }
     if (canvas.hasPointerCapture(event.pointerId)) canvas.releasePointerCapture(event.pointerId);
     start();
   }

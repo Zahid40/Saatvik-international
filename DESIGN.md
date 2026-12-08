@@ -100,7 +100,7 @@ components:
 > **For AI agents:** read this file before any UI work. Use the tokens above; do not invent new colours,
 > radii or font sizes. Implementation lives in `app/globals.css` (later rules override earlier template
 > rules). Business facts shown in the UI come from `config/APP_CONFIG.ts` and `content/catalogue.ts`,
-> never hard-coded. Project rules are in `AGENTS.md` and `.agent/instructions.md`.
+> never hard-coded. Project rules are in `AGENTS.md` and `.agents/instructions.md`.
 
 ## Overview
 
@@ -317,7 +317,7 @@ Stack columns rather than shrink text: two-column layouts become one column with
 
 ## Known Gaps
 - **Two palettes coexist:** the Paper festival palette (new sections) and the template's wine/cta-yellow styles (primary buttons, footer, the trade form, corporate and FAQ pages). Converge on the festival palette as those sections are redesigned.
-- `.agent/developer/design-system.md` describes an earlier green/gold direction that was not adopted. This file supersedes it.
+- `.agents/developer/design-system.md` describes an earlier green/gold direction that was not adopted. This file supersedes it.
 - No semantic (success/error) colours, no dark mode.
 - Makhana and strawberry photos are missing, so placeholders are visible until the client supplies them.
 - Corporate and FAQ pages still use the template's older heading and card styles.

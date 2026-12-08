@@ -6,14 +6,14 @@ B2B website for Saatvik International, a Pune-based healthy-snack supplier, whol
 
 ## Status
 
-Discovery is finished and the Next.js foundation is in progress. See [.agent/developer/roadmap.md](.agent/developer/roadmap.md).
+Discovery is finished and the Next.js foundation is in progress. See [.agents/developer/roadmap.md](.agents/developer/roadmap.md).
 
 ## Read before working
 
-1. [.agent/instructions.md](.agent/instructions.md): always-on rules. Read every session.
-2. [.agent/README.md](.agent/README.md): map of everything else, and where new information goes.
+1. [.agents/instructions.md](.agents/instructions.md): always-on rules. Read every session.
+2. [.agents/README.md](.agents/README.md): map of everything else, and where new information goes.
 3. [DESIGN.md](DESIGN.md) before any UI work: tokens, components, layout rules.
-4. Only the files your task needs. Skills in [.agent/skills/](.agent/skills/) are procedures for repeated tasks.
+4. Only the files your task needs. Skills in [.agents/skills/](.agents/skills/) are procedures for repeated tasks.
 
 ## Commands
 

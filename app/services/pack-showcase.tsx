@@ -65,7 +65,7 @@ export function PackShowcase() {
   return (
     <figure className={`pack-showcase is-${mode}`}>
       <div ref={stage} className="pack-showcase-stage" role="img"
-        aria-label="3D mock-up of a jar of roasted makhana, a stand-up pouch of jowar puffs and a pillow pouch of peri peri makhana, labelled 'Your Brand Name', rotating" />
+        aria-label="3D mock-up of a jar of roasted makhana, a pillow pouch of peri peri makhana and a stand-up pouch of jowar puffs, labelled 'Your Brand Name', rotating one by one" />
       {mode === 'fallback' && <div className="pack-showcase-fallback">Jar, stand-up pouch and pillow pouch mock-up</div>}
       <figcaption>
         <span className="pack-showcase-hint" aria-hidden="true">↔ Drag to rotate</span>

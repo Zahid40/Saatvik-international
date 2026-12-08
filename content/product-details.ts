@@ -1,5 +1,5 @@
 // Product-page content (team reference 2026-11-16: one detail page per product).
-// Facts only from .agent/client/: no prices, MOQs, nutrition or shelf-life numbers.
+// Facts only from .agents/client/: no prices, MOQs, nutrition or shelf-life numbers.
 import { categoryOf, type CategoryId, type Product } from './catalogue';
 import type { Flavour } from './flavours';
 import { makhanaGrades } from './makhana-grades';
@@ -29,7 +29,7 @@ export const enquiryTypes = [
   { id: 'corporate', label: 'Corporate & gifting', detail: 'Pantry, vending and gift packs' },
 ] as const;
 
-/** Freeze-drying explanation: client text 2026-11-20 (.agent/client/2026-11-20-product-changes.md), lightly edited. */
+/** Freeze-drying explanation: client text 2026-11-20 (.agents/client/2026-11-20-product-changes.md), lightly edited. */
 export const freezeDryingIntro =
   'Freeze-drying is a food preservation process in which moisture is removed from a product while maintaining its shape, flavour, colour and nutritional value.';
 export const freezeDryingSteps = [
