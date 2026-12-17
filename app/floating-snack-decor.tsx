@@ -113,6 +113,7 @@ export function FloatingSnackDecor() {
         <img
           key={piece.name}
           className={`snack-side-piece snack-side-piece-${index + 1}`}
+          style={{ "--index": index } as React.CSSProperties}
           src={piece.src}
           width={piece.width}
           height={piece.height}

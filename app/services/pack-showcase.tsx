@@ -5,18 +5,9 @@ import type { PackScene } from './pack-scene';
 
 // 360° private-label mock-up: a jar, a stand-up pouch and a pillow pouch with a generic "Your Brand Name" label (client 2026-11-20).
 // three.js loads only near the viewport and renders only while on screen; drag to spin.
-// Reduced motion: no auto-rotation, dragging still works. No WebGL: a labelled still placeholder.
+// Reduced motion: no auto-rotation, dragging still works. No WebGL: a rotating gallery of packaging images.
 
 type Mode = 'pending' | 'webgl' | 'fallback';
-
-function supportsWebGL(): boolean {
-  try {
-    const canvas = document.createElement('canvas');
-    return Boolean(canvas.getContext('webgl2') || canvas.getContext('webgl'));
-  } catch {
-    return false;
-  }
-}
 
 export function PackShowcase() {
   const stage = useRef<HTMLDivElement>(null);
@@ -34,10 +25,6 @@ export function PackShowcase() {
     const loader = new IntersectionObserver(entries => {
       if (!entries.some(entry => entry.isIntersecting)) return;
       loader.disconnect();
-      if (!supportsWebGL()) {
-        setMode('fallback');
-        return;
-      }
       import('./pack-scene')
         .then(({ createPackScene }) => {
           if (cancelled) return;
@@ -46,6 +33,8 @@ export function PackShowcase() {
           setMode('webgl');
         })
         .catch(error => {
+          if (cancelled) return;
+          stageEl.querySelector('canvas')?.remove();
           console.error('[pack-showcase] 3D mock-up failed, showing fallback', error);
           setMode('fallback');
         });
@@ -65,10 +54,17 @@ export function PackShowcase() {
   return (
     <figure className={`pack-showcase is-${mode}`}>
       <div ref={stage} className="pack-showcase-stage" role="img"
-        aria-label="3D mock-up of a jar of roasted makhana, a pillow pouch of peri peri makhana and a stand-up pouch of jowar puffs, labelled 'Your Brand Name', rotating one by one" />
-      {mode === 'fallback' && <div className="pack-showcase-fallback">Jar, stand-up pouch and pillow pouch mock-up</div>}
+        aria-label="Jar, pillow pouch and stand-up pouch packaging examples">
+        {mode !== 'webgl' && (
+          <div className="pack-gallery">
+            {['jar', 'pillow-pouch', 'stand-up-pouch'].map(pack => (
+              <img key={pack} src={`/assets/packaging/${pack}-saatvik.webp`} alt="" />
+            ))}
+          </div>
+        )}
+      </div>
       <figcaption>
-        <span className="pack-showcase-hint" aria-hidden="true">↔ Drag to rotate</span>
+        {mode === 'webgl' && <span className="pack-showcase-hint" aria-hidden="true">↔ Drag to rotate</span>}
         <span>Illustrative mock-up. Your brand, flavour and pack format are agreed per enquiry.</span>
       </figcaption>
     </figure>
