@@ -109,7 +109,7 @@ export const corporateSegments: Segment[] = [
     text: 'Healthy snack hampers and gift packs for Diwali, new year, and employee or client gifting, put together for your quantity and occasion.',
     points: ['Curated mixes across categories', 'Gift-pack options for your brand', 'Bulk quantities for teams and clients'],
     ratio: '1 / 1', // Client 2026-12-03: show the whole gift box, uncropped.
-    image: { src: '/assets/services/corporate-gifting.jpg', alt: 'Gift box with a makhana jar, puffs, freeze-dried strawberries and mango', label: 'Corporate gift hamper' },
+    image: { src: '/assets/services/private-label-range.jpg', alt: 'Three kraft pouches of makhana, puffs and freeze-dried fruit', label: 'Corporate gift hamper' },
   },
   {
     id: 'custom-bulk', icon: 'store', title: 'Distributors, retail & bulk orders',
